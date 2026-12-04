@@ -1,96 +1,44 @@
-# Картинки, выбранные пользователем
+**English** · [Русский](README_RU.md)
 
-VPS принимает `POST /upload`: обложки плеера, хранение 1 час после последней
-загрузки. `POST /upload?kind=own`: картинки, выбранные вручную для своего
-статуса, треков без обложки или всех треков, хранение 6 часов.
+# Image service
 
-Адрес: `https://nowcast.85-192-42-111.sslip.io:10443`.
-Админка `/admin` показывает только выбранные пользователями картинки,
-по 60 на страницу. «Удалить» удаляет и запрещает повторную загрузку картинки;
-«Бан загрузчиков» блокирует известные ID установок; для старых загрузок без ID сохраняются IP-баны.
-Выбранные вручную картинки хранятся 6 часов с последней загрузки. Клиент
-продлевает загрузку через 4 ч 48 мин, пока картинка нужна.
+The desktop clients upload player artwork to `POST /upload` and manually chosen images to `POST /upload?kind=own`. Both routes store the image in SQLite. The moderation gallery at `/admin` lists manually chosen pictures, 60 per page. Custom-status text stays on the client and Discord.
 
-## Обычные обложки
+| Image | Time since last upload | Renewal while in use |
+| --- | --- | --- |
+| Player artwork | 1 hour | 48 minutes |
+| Custom activity or fallback picture | 6 hours | 4 hours 48 minutes |
 
-`Hosts.Upload` / `upload`, а также загрузка выбранных вручную картинок начиная с 1.5.6 идут
-напрямую в VPS. Cloudflare не участвует в новых загрузках; существующий Worker
-оставлен для совместимости со старыми клиентами и ссылками.
-Посторонние хостинги не используются. Срок обложки 1 час; продление на 80%
-срока (48 минут). Выбранные вручную картинки сохраняют срок 6 часов.
-Прямые CDN и поиск iTunes работают как раньше. В админку VPS обычные обложки
-не попадают. Одинаковые байты одной обложки хранятся один раз. Если тот же файл
-выбран человеком вручную, применяется kind=own и более длинный срок.
+Identical images share storage. Choosing an existing cover manually gives it the longer lifetime. The server checks expiry on retrieval and cleans up once a minute. Previously cached Discord copies may outlive deletion.
 
-## Установка и эксплуатация
+## Running the service
 
-Для Ubuntu 24.04 нужны пакеты nginx, certbot и python3-pil.
-Приложение запускается командой `python3 app.py`; nginx обеспечивает HTTPS
-и проксирует запросы в сервис. Настройку домена, сертификата и systemd
-нужно подготовить для своего сервера. Скрипты настройки и проверки рабочего
-сервера хранятся отдельно в закрытом репозитории эксплуатации.
+On Ubuntu 24.04, install Python 3, `python3-pil`, nginx and Certbot. Configure a dedicated service account, a writable database directory and a TLS reverse proxy for your hostname. From this directory run `python3 app.py`. The process listens on `127.0.0.1:18761`.
 
-Переменные окружения: `PUBLIC_ORIGIN` — публичный HTTPS-адрес сервиса,
-`ADMIN_KEY` — ключ администратора, `BRIDGE_KEY` — отдельный ключ Worker,
-`IP_SALT` — секрет для HMAC адресов. Секреты должны быть случайными
-и храниться вне репозитория.
+| Variable | Purpose |
+| --- | --- |
+| `PUBLIC_ORIGIN` | External HTTPS origin used to construct image URLs |
+| `NOWCAST_DB` | Database file, default `/var/lib/nowcast-covers/covers.db` |
+| `ADMIN_KEY` | Administrator credential |
+| `BRIDGE_KEY` | Separate shared credential for the compatibility Worker |
+| `IP_SALT` | Secret used to hash addresses for rate limiting and legacy bans |
 
-Служба `nowcast-covers` работает отдельным системным пользователем.
-База: `/var/lib/nowcast-covers/covers.db`. Настройки и секреты:
-`/etc/nowcast-covers/service.env` (root, режим 600). Ключ входа:
-`/etc/nowcast-covers/admin-access.txt`. Не добавлять их в git.
-После замены кода: `systemctl restart nowcast-covers`.
-Certbot продлевает сертификат по таймеру и перезагружает nginx.
+Keep random secrets outside Git. The reference deployment loads `/etc/nowcast-covers/service.env` with root-only permissions (0600) and runs as the `nowcast-covers` service. Configure nginx to accept 2 MiB request bodies and forward GIF image routes. Configure certificate renewal and nginx reloads for your domain.
 
-Форматы JPEG/PNG до 256 КиБ с проверкой декодирования, максимум 16 Мп.
-GIF до 2 МиБ, 512 × 512, 200 кадров и 40 млн пикселей суммарно по полным кадрам.
-Для GIF nginx должен принимать тело до 2m и пропускать расширение .gif в маршруте картинок.
-Файлы хранятся как SQLite BLOB, общий лимит 5 ГиБ. Срок проверяется при выдаче,
-очистка раз в минуту. Лимит 120 успешных загрузок в час на HMAC IP проверяется
-атомарно. Реальные адреса не сохраняются в базе, клиентские proxy-заголовки
-игнорируются. Блокировки переживают удаление файлов. Кеширование новых
-выдач отключено; копии, уже сохранённые самим Discord, отозвать нельзя.
+JPEG and PNG uploads must decode successfully and fit within 256 KiB and 16 megapixels. GIF limits are 2 MiB, 512 × 512 pixels, 200 frames and 40 million full-frame pixels in total. The store has a 5 GiB limit and accepts up to 120 successful uploads per hour per hashed IP. Raw addresses are not stored in the database.
 
-## Worker Cloudflare
+## Moderation and recovery
 
-`server/worker.js` нужно публиковать отдельно через Edit code → Deploy.
-Секрет `BRIDGE_KEY` должен совпадать с одноимённым параметром VPS; ключ админки
-для этого не подходит. Привязку существующей D1 оставить с именем `DB`.
-Новые загрузки и выдача проксируются из VPS без чтения или записи D1.
+Manually selected pictures carry an installation token and a status or fallback slot. The service stores the token’s SHA-256 digest. Users can copy that public ID in the Windows client or run `discord-nowcast --support-id` on Linux. Keep the local `status-installation` token private.
 
-Для порта 10443 нужна compatibility date от 2024-09-02 либо флаг
-`allow_custom_ports` (и не должен быть включён `ignore_custom_ports`).
-Иначе Worker может обращаться на порт 443 вместо указанного порта 10443.
-См. https://developers.cloudflare.com/workers/configuration/compatibility-flags/#allow-specifying-a-custom-port-when-making-a-subrequest-with-the-fetch-api
-Настройку порта нужно проверить в кабинете Cloudflare отдельно от замены JS.
+Search by full ID or a prefix of at least four characters. Installation bans persist across IP changes. Unbanning an installation and allowing a blocked file are separate actions. Once both are allowed, the client can upload the original again. Replacing a picture preserves files still referenced by another slot. The admin interface retains up to 1,000 private previews and 10,000 moderation events. A shared admin login cannot identify individual moderators.
 
-Для совместимости со старыми клиентами Worker принимает оба вида картинок и
-возвращает собственные `/id.png`, проксируя их из VPS. Новые клиенты используют
-VPS напрямую. Недоступность D1 не мешает новым картинкам; D1 нужна только для
-старых ссылок, отсутствующих на VPS. Общая модерация применяется в VPS.
-`/admin` перенаправляет в админку VPS. VPS является единым хранилищем: его отказ
-затронет и Worker. Для правильного продления ссылок нужен новый клиент.
+Before an upgrade, take a consistent SQLite backup with `sqlite3.Connection.backup` and test `setup()` on a copy. Copying the database file alone can miss writes in the WAL. Keep the secrets separately and retain `IP_SALT` across restores so existing IP bans still match. Restart the configured service after updating its code.
 
-## Проверки
+## Legacy Cloudflare Worker
 
-- `python3 -m unittest -v test_app` из server/vps: оба срока, лимиты, запреты,
-  фильтр админки.
-- `node --test server/worker.test.mjs`: оба вида картинок при исчерпанной D1,
-  блокировки и обработка ошибок.
-- Windows `tests/run.ps1`, Linux `go vet ./...` и
-  `LANG=C.UTF-8 dbus-run-session -- go test -race -count=1 ./...`.
+Current clients upload directly to the VPS. The [Worker](../worker.js) proxies older upload and image URLs and redirects its admin page to the VPS. Keep its D1 binding named `DB` for historical images missing from the VPS. Set the same `BRIDGE_KEY` on both services. Deploy the Worker separately. When the upstream uses port 10443, use compatibility date 2024-09-02 or later, or enable `allow_custom_ports`. Check that `ignore_custom_ports` is disabled. See the [Cloudflare fetch compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#allow-specifying-a-custom-port-when-making-a-subrequest-with-the-fetch-api).
 
-Для копии работающей SQLite использовать `sqlite3.Connection.backup`,
-не копировать только .db при работающем WAL. Секреты сохранять отдельно;
-при восстановлении сохранить IP_SALT для совпадения старых банов.
+## Tests
 
-
-## Модерация 1.7.0
-
-Для выбранных вручную картинок клиент передаёт `X-Nowcast-Installation` и слот `status`/`fallback`; обычные обложки передают токен в `X-Nowcast-Client`. Сервер хранит SHA-256 токена. Его же показывают «Скопировать ID» на Windows и `--support-id` на Linux. Сам токен остаётся в файле `status-installation` рядом с данными программы. Это ID установки, не железа и не аккаунта Discord: смена ID или старый путь без ID остаются возможными в переделанном клиенте.
-
-Разделы админки: картинки, забаненные установки и старые IP-баны, запрещённые файлы, история. Поиск принимает полный ID или его начало (от четырёх символов). Бан установки действует при смене IP. Разбан установки и разрешение файла — разные действия. После снятия запрета удалённый оригинал нужно загрузить снова. Общие файлы не удаляются при замене, пока ими пользуются другие установки или слоты.
-
-Превью запрещённых файлов доступны только после входа: это маленькие JPEG первого кадра, а не публичные оригиналы. Хранятся последние 1 000 превью и 10 000 событий модерации. Тексты статусов на сервер не передаются. При общем ключе админки нельзя установить личность конкретного модератора; журнал показывает общий аккаунт администратора.
-
-При обновлении сначала сделать согласованную резервную копию SQLite через `Connection.backup` и проверить `setup()` на отдельной копии базы. Повторный вызов миграции допустим; существующие картинки, `blocked` и `banned` сохраняются. Связи установок восстанавливаются из доступных `picture_slots`. Внутренние инструкции эксплуатации находятся в закрытом репозитории.
+From this directory, run `python3 -m unittest -v test_app` with Pillow installed. From the repository root, run `node --test server/worker.test.mjs` for the bridge. The [CI workflow](../../.github/workflows/check.yml) also builds and tests both desktop clients.

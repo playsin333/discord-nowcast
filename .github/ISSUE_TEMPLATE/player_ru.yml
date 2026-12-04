@@ -1,0 +1,30 @@
+name: Распознавание плеера
+description: Плеер отсутствует или отображается под неверным именем.
+labels: [player]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: "Версия Nowcast и операционная система"
+      description: "Укажите номер релиза и сборку Windows или дистрибутив Linux."
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: "Плеер или браузер"
+      description: "Для вкладки укажите сайт и браузер."
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Ожидаемое и фактическое имя"
+      description: "Какое имя видно в Discord и какое должно быть?"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: "Диагностика или скриншот"
+      description: "В Windows выберите «Скопировать диагностику» или «Что видит Windows» в меню у часов. В Linux выполните discord-nowcast --diagnostics. Уберите личные данные и названия треков, которыми не хотите делиться."

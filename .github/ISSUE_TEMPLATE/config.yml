@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Discord server / Сервер в Discord
+  - name: Community support on Discord
     url: https://discord.gg/udz3TTZgPD
-    about: Help, news and status screenshots. / Помощь, новости и скрины статусов.
-  - name: Question or idea / Вопрос или идея
+    about: Get help with setup or share your activity card.
+  - name: Questions and ideas
     url: https://github.com/playsin333/discord-nowcast/discussions
-    about: Ask, suggest, or show your setup in Discussions. / Спроси, предложи или покажи свой статус в обсуждениях.
+    about: Ask a question or discuss a proposed change.

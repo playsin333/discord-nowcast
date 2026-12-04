@@ -1,23 +1,30 @@
-name: Player not recognized / Плеер не распознаётся
-description: An app plays but is missing or has the wrong name / Приложение играет, но его нет или имя неправильное
+name: Player recognition
+description: Report a missing player or an incorrect source name.
 labels: [player]
 body:
   - type: input
-    id: app
+    id: version
     attributes:
-      label: App / Приложение
-      placeholder: Yandex Music, AIMP, …
-    validations:
-      required: true
-  - type: textarea
-    id: check
-    attributes:
-      label: What Windows sees while it plays / «Что видит Windows», пока играет
-      description: Tray menu → What Windows sees; a click on a line copies its app ID, paste it here. / Меню у часов → «Что видит Windows»; нажатие на строку копирует ID приложения, вставьте его сюда.
+      label: "Nowcast version and operating system"
+      description: "Include the release number and your Windows build or Linux distribution."
     validations:
       required: true
   - type: input
-    id: name
+    id: player
     attributes:
-      label: Name it should have / Каким должно быть имя
-      placeholder: Яндекс Музыка
+      label: "Player or browser"
+      description: "For a browser tab, include the site and browser names."
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Expected and displayed source"
+      description: "What name appears in Discord and what should it show?"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: "Diagnostics or screenshot"
+      description: "On Windows, use Copy diagnostics or What Windows sees in the tray menu. On Linux, run discord-nowcast --diagnostics. Remove personal details and private track titles before posting."

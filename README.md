@@ -1,217 +1,85 @@
+**English** · [Русский](README_RU.md)
+
 <div align="center">
 
-<img src="assets/icon.png" alt="" width="96">
+<img src="assets/icon.png" alt="Nowcast" width="96">
 
-# discord-nowcast
+# Nowcast
 
-**Трек из любого приложения в статусе Discord.**
-
-Яндекс Музыка, Spotify, SoundCloud, VK, Telegram, YouTube в браузере, AIMP, локальные файлы: всё, что играет в Windows. Есть [версия для Linux](#linux-бета) (бета).
+Discord Rich Presence for desktop media players
 
 [![release](https://img.shields.io/github/v/release/playsin333/discord-nowcast?color=5865f2)](https://github.com/playsin333/discord-nowcast/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/playsin333/discord-nowcast/total?color=3d3c38)](https://github.com/playsin333/discord-nowcast/releases)
-![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20(beta)-3d3c38)
-[![discord](https://img.shields.io/badge/discord-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80-5865f2)](https://discord.gg/udz3TTZgPD)
+![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20%28beta%29-3d3c38)
+[![discord](https://img.shields.io/badge/discord-server-5865f2)](https://discord.gg/udz3TTZgPD)
 [![license](https://img.shields.io/badge/license-MIT-3d3c38)](LICENSE)
-
-**Русский** · [English](README.en.md)
-
-**[⬇ Скачать discord-nowcast.exe](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.exe)** · [Linux](#linux-бета) · [Сервер в Discord](https://discord.gg/udz3TTZgPD) · [Обсуждения](https://github.com/playsin333/discord-nowcast/discussions) · [Сообщить о баге](https://github.com/playsin333/discord-nowcast/issues/new?template=bug.yml)
 
 </div>
 
-## Объявления автора
+Nowcast reads playback information from your desktop and shows it on your Discord profile. A track in AIMP can show its title, artist and album cover. A YouTube video can appear as a Watching activity. You can choose which players to share and hide your activity for an hour from the tray.
 
-Версия 1.7.2 и новее получает короткое сообщение из файла [announcement.json](announcement.json) в ветке `main` при запуске. Windows показывает его через значок в трее, Linux — через службу уведомлений рабочего стола. Отключить объявления вместе с проверкой обновлений можно в настройках (`"checkUpdates": false`).
+**[Download for Windows](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.exe)** · [Linux packages](#linux) · [Settings and diagnostics](docs/guide.md) · [Release notes](CHANGELOG.md)
 
-Чтобы отправить объявление, измените файл прямо на GitHub и сохраните изменение в `main`:
+## What appears on your profile
 
-```json
-{"id": 1, "message": "Текст вашего объявления"}
-```
+- Nowcast shows the title and artist supplied by the player. Album details, artwork and a progress bar depend on the metadata available. Pausing playback clears the activity by default.
+- Recognized sources include Spotify, SoundCloud, Yandex Music, Telegram, YouTube and Twitch. A local file works too if its player publishes a media session. Browser tabs can appear under the browser’s name when the site cannot be identified.
+- A search button helps other people find the track. Optional synced lyrics can replace the album line. You can also set a custom Listening, Watching or Playing activity with your own text and picture.
 
-Для каждого нового объявления увеличивайте целый `id`. Укажите обычный текст до 240 символов. Чтобы снять объявление, очистите `message` и сохраните номер. Клиент проверяет последнее сообщение через 10 секунд после запуска и запоминает показанный номер. GitHub может кешировать файл несколько минут. Системные настройки уведомлений влияют на появление баннера.
+## Requirements
 
-## Что получится
+| Platform | Playback source | Settings |
+| --- | --- | --- |
+| Windows 10 (1809+) / 11 · .NET Framework 4.8 | A player or browser that reports a Windows media session | Settings and activity preview in the tray menu |
+| Linux (beta) · x86-64 / ARM64 | A desktop session with D-Bus and an MPRIS player | The tray menu opens the JSON configuration file |
 
-В профиле и в списке участников сервера появляется «Слушает SoundCloud», «Слушает Яндекс Музыка», а для видео «Смотрит YouTube» или «Смотрит Twitch»:
+Run the Discord desktop client in the same user session. In Discord, open **User Settings → Activity Privacy** and enable activity sharing. The web client cannot receive local Rich Presence updates. Nowcast uses Russian on Russian-language systems and English elsewhere.
 
-- название трека, под ним исполнитель, а третьей строкой альбом, если он есть (на Twitch — название стрима и канал);
-- откуда играет — в заголовке: «Слушает SoundCloud», «Слушает AIMP»; у плееров без своего приложения Discord (VLC, браузер с неизвестным сайтом) — отдельной строкой;
-- обложка — та же картинка, что в самом плеере;
-- полоска времени трека, если приложение сообщает его длину;
-- кнопка **«Слушать на SoundCloud»** (или на Spotify, YouTube…; для Яндекс Музыки и Telegram — «Найти на YouTube»): кто нажмёт, тот найдёт трек.
+## Windows
 
-На паузе или когда ничего не играет, статус убирается сам.
+1. Download [discord-nowcast.exe](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.exe) and save it in a folder you plan to keep.
+2. Run the executable and choose whether to start Nowcast with Windows. Open the raven icon in the notification area to change settings.
+3. Play a track. Open **What Windows sees** in the tray menu to check that your player is reporting it, then open your Discord profile to see the activity.
 
-## Установка
+To update, quit Nowcast from its tray menu, replace the executable with the new release and start it again. Settings stay in `%APPDATA%\discord-nowcast`.
 
-1. **[Скачайте `discord-nowcast.exe`](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.exe)** и положите в папку, которую не будете удалять, например `Документы\discord-nowcast`.
-2. **Запустите его.** У часов появится ворон, на рабочем столе — ярлык. При первом запуске программа спросит, запускать ли её вместе с Windows. Позже выбор можно изменить в настройках; перенос exe его не сбрасывает.
+## Linux
 
-Всё: один небольшой файл, больше ничего ставить не нужно. Нужны Windows 10 или 11 и Discord на компьютере (не сайт), а в **Настройки → Конфиденциальность активности** включено «Делиться обнаруженной активностью».
+Download the package for your distribution and processor from the [release page](https://github.com/playsin333/discord-nowcast/releases/latest). For x86-64, run the matching command from the download directory.
 
-Если Windows пишет «Система Windows защитила ваш компьютер», нажмите **Подробнее → Выполнить в любом случае**: файл скачан из интернета и не подписан.
-
-### Антивирус пишет, что это вирус
-
-Это ложное срабатывание. У файла нет цифровой подписи. Автозапуск включается по вашему выбору, а обновления скачиваются вручную с GitHub. Изменения поведения не гарантируют отсутствия срабатываний; весь код открыт и лежит в папке `src`. Если Защитник Windows пишет «Операция не была успешно завершена, так как файл содержит вирус или потенциально нежелательную программу»:
-
-1. Откройте **Безопасность Windows → Защита от вирусов и угроз → Журнал защиты**, найдите там discord-nowcast и нажмите **Действия → Разрешить на устройстве**.
-2. Скачайте exe заново и сохраните в обычную папку. Не запускайте его прямо из браузера или Telegram: так файл попадает во временную папку, а её Защитник проверяет строже.
-3. Если всё равно блокирует, добавьте папку с программой в исключения: **Защита от вирусов и угроз → Управление настройками → Исключения → Добавить исключение → Папка**.
-
-Каждую новую версию мы отправляем в Microsoft как ложное срабатывание, обычно через несколько дней Защитник перестаёт на неё ругаться.
-
-### У значка написано «Нет доступа к Discord: админ или антивирус»
-
-Discord запущен, но Windows не даёт программе к нему подключиться. Чаще всего виноват антивирус: Avast и AVG запускают незнакомые программы в «песочнице», откуда к Discord не достучаться. Добавьте discord-nowcast.exe в исключения антивируса (в Avast: **Меню → Настройки → Общее → Исключения → Добавить исключение**) и перезапустите программу.
-
-Вторая причина — Discord запущен от имени администратора: Windows не даёт обычной программе подключиться к программе, запущенной от имени администратора. Так бывает, даже если вы открыли Discord как обычно: в его свойствах может стоять галочка запуска от администратора. Проверить можно в диспетчере задач: вкладка **Подробности** → правой кнопкой по заголовку столбца → **Выбрать столбцы** → **С повышенными правами**. Если у Discord.exe там «Да»:
-
-1. Закройте Discord полностью (правой кнопкой по его значку у часов → **Выйти из Discord**).
-2. Правой кнопкой по ярлыку Discord → **Свойства** → **Совместимость**: снимите галочку **Запускать эту программу от имени администратора**. То же самое проверьте у файла `Update.exe` в `%LOCALAPPDATA%\Discord`.
-3. Откройте Discord снова.
-
-Если не получается, можно запустить от имени администратора и discord-nowcast: правой кнопкой по exe → **Запуск от имени администратора**.
-
-## Значок у часов
-
-Ворон у часов, в правом нижнем углу экрана, — это управление программой. Его видите только вы, в Discord его не видно никому. Наведите мышку — увидите текущий трек; нажмите — откроется меню:
-
-| Пункт | Что делает |
+| Download | Install or run |
 | --- | --- |
-| Скрыть статус на час | убирает статус на час; нажмите ещё раз, чтобы вернуть |
-| Источники в статусе | галочка на каждое приложение, которое сейчас играет; снимите, чтобы, например, YouTube из браузера не попадал в статус |
-| Что видит Windows | все приложения, которые сейчас сообщают о треке, играющие и на паузе; нажатие копирует ID приложения |
-| Запускать вместе с Windows | выбирается при первом запуске; здесь можно изменить выбор |
-| Свой статус… | вместо трека — «Слушает nowcast», «Смотрит nowcast» или «Играет в nowcast» с двумя своими строками (вторая необязательна), картинкой и временем (сколько уже играет, до 100 часов). У «Играет» Discord ставит nowcast под заголовок, и строки идут ниже. Клик по картинке или первой строке в Discord открывает сервер nowcast. Текст без фильтра слов и ссылок, отправляется только в Discord. Кнопка «Получить Nowcast» открывает наш Discord-сервер. Галочка у пункта — свой статус включён |
-| Настройки… | окно настроек: что видно в списке участников, откуда брать обложку, своя картинка для треков без обложки, кнопка, пауза, источники, автозагрузка, обновления. Изменения применяются сразу |
-| Открыть лог | что уходило в Discord и какие были ошибки |
-| Скопировать диагностику | копирует всё, что нужно для вопроса в поддержку: версию программы и Windows, что видит Windows, найден ли Discord, настройки и конец лога. Вставьте это в сообщение на форуме помощи. Имя вашей папки пользователя скрывается |
-| Выход | останавливает программу и убирает статус |
+| [Debian / Ubuntu (.deb)](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_amd64.deb) | `sudo apt install ./discord-nowcast_amd64.deb` |
+| [Fedora / openSUSE (.rpm)](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.x86_64.rpm) | Fedora · `sudo dnf install ./discord-nowcast.x86_64.rpm` <br> openSUSE · `sudo zypper install ./discord-nowcast.x86_64.rpm` |
+| [AppImage](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-x86_64.AppImage) | `chmod +x discord-nowcast-x86_64.AppImage && ./discord-nowcast-x86_64.AppImage` |
+| [Standalone binary](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-amd64) | `chmod +x discord-nowcast-linux-amd64 && ./discord-nowcast-linux-amd64` |
 
-## Обновление Windows-версии
+ARM64 builds include [.deb](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_arm64.deb), [.rpm](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.aarch64.rpm) and a [standalone binary](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-arm64). After installing a package, launch Nowcast from the applications menu and play a track. On GNOME, enable [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). For a missing activity, run `discord-nowcast --diagnostics`.
 
-При запуске программа один раз проверяет версию. Если есть обновление, страница последнего релиза GitHub автоматически откроется в браузере по умолчанию. Скачайте новый `discord-nowcast.exe`, закройте Nowcast через «Выход» в меню у часов, замените старый exe в той же папке и запустите новый. Настройки сохранятся. Во время работы повторных проверок нет; скачивание и замена файла выполняются вручную.
+## Privacy
 
-## Настройки
+Nowcast sends activity to the local Discord client. Optional lyrics and cover lookups send track details to LRCLIB and iTunes respectively. Player artwork uploaded to the Nowcast image service expires one hour after its last upload. Manually selected pictures expire after six hours and include your Discord username for moderation. Images can be renewed while in use. Custom-status text goes only to Discord.
 
-Большая часть есть в окне настроек. Все они лежат в `config.json` в `%APPDATA%\discord-nowcast`, который открывается из окна по ссылке «Дополнительно».
+## Development
 
-| Настройка | Что значит |
-| --- | --- |
-| `activityName`, `invisibleActivityName` | Windows: своё имя приложения в статусе и его скрытие. В настройках введи имя или включи «Невидимое имя» и нажми «Применить имя». Пустое поле при выключенном скрытии сохраняет обычное имя сервиса/Nowcast. Скрытие не стирает введённый текст. Выбор сохраняется после перезапуска; слова «Слушает» и «Смотрит» может продолжать показывать Discord. Имя отправляется только в Discord |
-| `clientId` | приложение Discord, чьё имя стоит после «Слушает». У Яндекс Музыки, Spotify, SoundCloud, YouTube, YouTube Music, Twitch, VK Музыки, Apple Music и Telegram есть свои, у остальных плееров общее. Чтобы всегда было своё имя, создайте приложение на [discord.com/developers/applications](https://discord.com/developers/applications) (**New Application**) и впишите сюда его **Application ID** |
-| `inList` | что видно в списке участников после «Слушает»: `source` — откуда играет (по умолчанию; у сервисов со своим приложением Discord строки статуса — трек и исполнитель, источник в заголовке «Слушает SoundCloud»), `artist` — исполнитель, `title` — трек, `app` — имя приложения Discord |
-| `showPaused` | `true` — не убирать статус на паузе, а писать «пауза» |
-| `coverSource` | откуда обложка (в окне: «Обложка трека»): `player` — из плеера, а если плеер её не отдал или ни один хостинг не принял, из iTunes (по умолчанию); `itunes` — обложка альбома из iTunes, без загрузки на хостинги, а если трека там нет, из плеера (удобно, если хостинги у вас не работают); `picture` — своя картинка на всех треках (выбирается в окне под списком); `none` — без обложки и без картинки |
-| `coverSearch` | `false` — при `player` не искать обложку в iTunes |
-| `buttons` | `false` — без кнопки «Слушать на …» |
-| `hideAlbum` | `true` — убрать третью строку статуса с названием альбома (в окне: «Убрать альбом») |
-| `lyrics` | `true` — текст песни в статусе (в окне: «Текст песни в статусе»): строка, которую сейчас поют, третьей строкой вместо альбома, а без картинки — второй. Текст с таймингами берётся из открытой базы [lrclib.net](https://lrclib.net); если трека там нет, статус обычный. Discord меняет статус не чаще раза в 4 секунды, поэтому быстрые строки иногда пропускаются |
-| `checkUpdates` | при запуске один раз проверять версию и автоматически открывать страницу релиза GitHub, если есть обновление; `false` — отключить |
-| `image` | ссылка на картинку, которая показывается, если у трека нет обложки. Проще выбрать картинку в окне настроек под «Обложкой трека»: она важнее этой ссылки, а с «Своей картинкой на всех треках» стоит вместо обложек и лежит в файле `fallback-picture` рядом с config.json |
-| `own`, `ownType`, `ownTitle`, `ownLine2`, `ownMinutes` | свой статус (в окне «Свой статус»): включён ли, тип (`listening`, `watching`, `playing`), строка 1, строка 2, сколько минут уже играет (до 6000). Картинка лежит рядом, в файле `own-picture` |
-| `ownPicture`, `fallbackPicture` | только на Linux: путь к картинке своего статуса и к картинке для треков без обложки |
-| `hide` | приложения, которые не показывать: `["chrome", "Telegram"]` |
-| `names` | свои названия источников: `{"chrome": "YouTube"}` |
+The Windows client is written in C# and uses the .NET Framework 4.8 compiler. From the repository root, run these commands in Windows PowerShell.
 
-Выбранная вручную картинка может быть анимированным GIF: до 2 МиБ, 512 × 512, 200 кадров и 40 млн пикселей суммарно по полным кадрам. GIF сохраняется без потери анимации. На Windows рядом с превью показывается состояние загрузки и доступна кнопка «Поддержка в Discord». Воспроизведение в Discord зависит от его настроек анимации.
-
-В Windows кнопка «Предпросмотр в Discord» раскрывает пример карточки с текущим треком или своим статусом, картинкой/GIF и кнопкой. Текст и настройки отражаются в нём сразу; предпросмотр не отправляет статус и не загружает картинки на сервер. Реальное оформление зависит от Discord. Список источников обновляется в открытом окне и занимает место по содержимому. Пауза, скрытие альбома и текст песни находятся в блоке «Другие настройки», а подсказка `GIF ⓘ` рядом с выбором картинки показывает ограничения.
-
-Версия 1.7.0: в Windows рядом с картинкой есть «Повторить загрузку» и «Скопировать ID» для обращения в поддержку. После разбана повторите загрузку; запрет самого файла снимается администратором отдельно. На Linux публичный ID показывает `discord-nowcast --support-id`, для повтора после разбана перезапустите программу. Это ID установки, а не аппаратный отпечаток или Discord-аккаунт. Для новой модерации требуется обновление VPS по `server/vps/README.md`.
-
-## Linux (бета)
-
-Есть версия для Linux: тот же статус, те же приложения Discord у сервисов, обложки, кнопка и «Свой статус». Это бета: проверьте и напишите на [сервере](https://discord.gg/udz3TTZgPD), что работает, а что нет.
-
-**Установка.** Выберите вариант под свой дистрибутив:
-
-- Ubuntu, Debian, Mint, Pop!_OS: [discord-nowcast_amd64.deb](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_amd64.deb), затем `sudo apt install ./discord-nowcast_amd64.deb`;
-- Fedora, openSUSE: [discord-nowcast.x86_64.rpm](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.x86_64.rpm), затем `sudo dnf install ./discord-nowcast.x86_64.rpm`;
-- любой другой: [AppImage](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-x86_64.AppImage) (сделайте файл исполняемым в его свойствах и запустите) или просто программа одним файлом, [discord-nowcast-linux-amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-amd64).
-
-Для ARM (Raspberry Pi и подобных) в [релизе](https://github.com/playsin333/discord-nowcast/releases/latest) лежат `_arm64.deb`, `.aarch64.rpm` и `discord-nowcast-linux-arm64`.
-
-Запустите discord-nowcast из меню приложений (или файлом). При первом запуске программа добавляет себя в автозапуск, отключить можно в меню значка.
-
-**Как узнаёт трек.** Через MPRIS: это общий для Linux способ, которым плееры сообщают, что играет. Так делают Spotify, браузеры (Firefox, Chrome, Chromium, Brave, Яндекс Браузер), Telegram, VLC, Rhythmbox, Strawberry, Elisa и почти все остальные. Сайт во вкладке браузера узнаётся по адресу страницы или картинки: YouTube, YouTube Music, SoundCloud, Яндекс Музыка, VK, Twitch. Если браузер адрес не сообщает, в статусе будет его имя, тогда помогает `names`.
-
-**Значок в трее.** В KDE, Cinnamon, XFCE, MATE и Budgie ворон появляется сам. В GNOME (Ubuntu, Fedora) значков в трее по умолчанию нет: нужно расширение [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) (в Ubuntu оно уже включено, в Fedora — `sudo dnf install gnome-shell-extension-appindicator`, потом выйти и войти). Без значка программа тоже работает, просто меню не видно. Меню: текущий трек, «Скрыть статус на час», «Свой статус вместо трека», автозапуск, настройки, лог, диагностика, выход.
-
-**Discord из Flatpak и Snap** находится сам, ничего настраивать не нужно. Discord в браузере, как и на Windows, не подходит. Если стоит Vesktop, в нём должна быть включена arRPC (поддержка статусов от программ).
-
-**Настройки** лежат в `~/.config/discord-nowcast/config.json`, ключи те же, что в таблице выше. Окна настроек на Linux нет: пункт меню «Открыть настройки» открывает этот файл, программа подхватывает изменения сразу после сохранения. Для своего статуса картинку задаёт ключ `ownPicture`: путь к любой картинке, например `"~/Картинки/аватар.png"`, для треков без обложки так же — `fallbackPicture`. Программа сама уменьшит картинку и загрузит. Лог — `~/.config/discord-nowcast/log.txt`. Пункт «Диагностика» сохраняет и открывает текст для вопроса в поддержку, то же самое печатает `discord-nowcast --diagnostics` в терминале.
-
-**Обновления.** Сама себя программа на Linux не обновляет: когда выходит новая версия, в меню появляется пункт «Вышла версия …». Пакет обновляется так же, как ставился, а AppImage нужно скачать заново.
-
-## Как это работает
-
-Windows сама знает, что играет: это та плашка с треком, которая появляется при нажатии кнопок громкости. discord-nowcast два раза в секунду читает её (системные медиасессии) и, когда что-то меняется, отправляет статус в Discord через его локальный канал, тот же, через который статус ставят игры.
-
-- **Название источника** берётся из идентификатора приложения. Если сайт установлен как приложение (SoundCloud или YouTube Music через «Установить» в Chrome или Edge), берётся его имя из меню «Пуск». В обычной вкладке браузера сайт узнаётся по заголовку окна: там, где он содержит название трека, ищется YouTube, Twitch, SoundCloud и другие. Поэтому в статусе будет SoundCloud, а не Chrome.
-- **«Слушает SoundCloud».** Discord пишет после «Слушает» имя приложения, через которое пришёл статус. Поэтому у каждого сервиса своё приложение Discord, и программа переподключается к нужному, когда меняется источник. YouTube и Twitch идут с типом «Смотрит», кроме музыкальных каналов YouTube («Исполнитель - Topic» и VEVO): там «Слушает YouTube».
-- **Обложка.** Картинка из плеера уменьшается до 300 пикселей и загружается напрямую на сервер программы, без промежуточного Cloudflare. Обложка плеера хранится на сервере час и продлевается через 48 минут, если ещё нужна. Выбранная вручную картинка хранится 6 часов и продлевается через 4 ч 48 мин. В админке показываются только выбранные вручную картинки. Новый статус отправляется сразу, обложка добавляется в фоне; прямые ссылки CDN и поиск iTunes работают как раньше.
-- **Кнопка.** Плееры не сообщают Windows ссылку на трек, поэтому «Слушать на …» открывает поиск трека в том же сервисе; для Яндекс Музыки, Telegram и браузеров — поиск на YouTube (со ссылкой на Яндекс Музыку Discord не показывает статус другим). Свою кнопку Discord нажать не даёт, работает она только у других.
-- **Частота.** Discord принимает не больше пяти обновлений за 20 секунд, поэтому статус меняется не чаще раза в четыре секунды.
-
-## Ограничения
-
-- Приложение должно сообщать Windows о треке. Почти все так делают; если его нет в «Что видит Windows», программа его тоже не увидит.
-- Нужна обычная Windows 10 или 11. В урезанных сборках (Tiny11, Atlas и подобных) часто вырезана часть, через которую плееры сообщают о треке: у громкости нет плашки с треком, а у значка программы написано «Урезанная сборка Windows: нет поддержки медиа». Там трек не видит ни одна программа.
-- Яндекс Браузер не сообщает Windows, что играет во вкладке (проверено на ВК Музыке и SoundCloud, флаги браузера не помогают), поэтому программа его не видит. В Edge, Chrome, Firefox и других браузерах всё работает.
-- Нужна установленная программа Discord. Discord в браузере не умеет связываться с программами на компьютере.
-- Сайт во вкладке браузера узнаётся по заголовку окна, а Windows показывает только заголовок вкладки, которая открыта в окне. Если трек начался в фоновой вкладке, в статусе будет браузер, например Chrome. Тогда переключитесь на вкладку с музыкой, установите сайт как приложение или задайте своё название в `names`.
-- Полоска времени есть, только если приложение сообщает длину трека. Яндекс Музыка, Spotify и большинство сайтов сообщают; Telegram нет, у него показывается прошедшее время.
-
-## Приватность
-
-Исполнитель и название передаются Discord, а при включённых функциях — lrclib.net для текста песни и iTunes для обложки. Картинки загружаются напрямую на сервер программы; посторонние файловые хостинги не используются. Старые ссылки Cloudflare сохраняются для совместимости. Обложки плеера хранятся час, выбранные вручную картинки — 6 часов с последней загрузки. Пока картинка нужна, загрузка продлевается заранее. В админке только выбранные вручную картинки. Для лимитов и банов сервер сохраняет хеш IP с секретным ключом; реальные адреса в базу не записываются. Запреты и хеши банов переживают очистку файлов. Проверка обновлений обращается к GitHub.
-
-При загрузке выбранной вами картинки на сервер модерации вместе с ней отправляется имя пользователя Discord. Автоматические обложки плеера отправляются без ника; текст своего статуса на сервер Nowcast не отправляется.
-
-## Собрать самому
-
-```
-powershell -ExecutionPolicy Bypass -File build.ps1
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/run.ps1
 ```
 
-Используется компилятор C#, который входит в .NET Framework 4.8 на любой Windows 10 и 11, так что ставить ничего не нужно. Код — в папке `src`.
+For the Linux client, use Go 1.22 or later. Run the tests on Linux with a D-Bus session and a C compiler for the race detector.
 
-Проверки (строки статуса, кнопка, длинные названия, обложка, время трека) запускаются так:
-
-```
-powershell -ExecutionPolicy Bypass -File tests\run.ps1
-```
-
-Версия для Linux написана на Go и лежит в папке `linux`. Собирается и проверяется так (тестам нужна шина D-Bus, `dbus-run-session` её даёт):
-
-```
+```sh
 cd linux
 go build -o discord-nowcast .
-dbus-run-session -- go test ./...
+go vet ./...
+LANG=C.UTF-8 dbus-run-session -- go test -race -count=1 ./...
 ```
 
-На GitHub программа собирается и проверяется сама после каждого изменения.
+[Windows (C#)](src/) · [Linux (Go)](linux/) · [Image service and operations](server/vps/README.md) · [CI checks](.github/workflows/check.yml) · [MIT license](LICENSE)
 
-## Вопросы, баги, идеи
+## Help and feedback
 
-- [Сервер в Discord](https://discord.gg/udz3TTZgPD): помощь, новости, скрины статусов. Быстрее всего ответят там.
-- [Обсуждения](https://github.com/playsin333/discord-nowcast/discussions): вопросы, идеи, скриншоты своего статуса.
-- [Сообщить о баге](https://github.com/playsin333/discord-nowcast/issues/new?template=bug.yml): больше всего помогает диагностика: меню значка → «Скопировать диагностику», и вставить в сообщение.
-
-Изменения — в [CHANGELOG.md](CHANGELOG.md).
-
-Лицензия: [MIT](LICENSE).
-
-## Свой статус и приватность
-
-Текст своего статуса отправляется только в Discord: фильтра слов и ссылок и отправки текста на сервер Nowcast нет. Кнопка «Получить Nowcast» ведёт на наш Discord-сервер. Обычные музыкальные статусы сохраняют свои кнопки поиска.
-
-Выбранные вручную картинки загружаются на сервер Nowcast на 6 часов и доступны администратору для удаления и блокировки загрузчиков. Общее приложение Nowcast используется также для своего статуса и AIMP.
-
-## Поддержка проекта
-
-Nowcast бесплатный; разработку и хостинг оплачивает автор. В Windows при первом запуске можно увидеть реквизиты для добровольной поддержки: кнопка «Поддержать рублями», USDT · TRC20 (TRON) и [Telegram автора](https://t.me/playsin333tgk). Закрыть окно можно сразу, все функции доступны бесплатно. Позже реквизиты доступны в меню у часов → «Донат»: «Рубли» открывает страницу перевода, «USDT · TRC20 (TRON)» показывает адрес с копированием. Окно показывается один раз для профиля Windows; перенос exe и обновление не сбрасывают отметку.
+For setup questions, use [GitHub Discussions](https://github.com/playsin333/discord-nowcast/discussions) or the Russian-speaking [Discord](https://discord.gg/udz3TTZgPD). If something breaks, [report a bug](https://github.com/playsin333/discord-nowcast/issues/new?template=bug.yml). For a missing or misidentified source, use the [player report](https://github.com/playsin333/discord-nowcast/issues/new?template=player.yml).

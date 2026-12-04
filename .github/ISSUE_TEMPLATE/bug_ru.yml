@@ -1,0 +1,28 @@
+name: Сообщение об ошибке
+description: Опишите проблему с клиентом или сервером картинок.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: "Версия Nowcast и операционная система"
+      description: "Укажите номер релиза и сборку Windows или дистрибутив Linux."
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: "Плеер или браузер"
+      description: "Для вкладки укажите сайт и браузер."
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Шаги, ожидаемый и фактический результат"
+      description: "Опишите, как повторить проблему."
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: "Диагностика или скриншот"
+      description: "В Windows выберите «Скопировать диагностику» или «Что видит Windows» в меню у часов. В Linux выполните discord-nowcast --diagnostics. Уберите личные данные и названия треков, которыми не хотите делиться."
