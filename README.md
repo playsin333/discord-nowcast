@@ -6,6 +6,8 @@
 
 # Nowcast
 
+**Nowcast 2.0 for Windows** · [Installation](https://discord-nowcast.ru/install.html) · [Download](https://github.com/playsin333/discord-nowcast/releases/tag/v2.0.0)
+
 Discord Rich Presence for desktop media players
 
 [![release](https://img.shields.io/github/v/release/playsin333/discord-nowcast?color=5865f2)](https://github.com/playsin333/discord-nowcast/releases/latest)
@@ -49,12 +51,12 @@ Download the package for your distribution and processor from the [release page]
 
 | Download | Install or run |
 | --- | --- |
-| [Debian / Ubuntu (.deb)](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_amd64.deb) | `sudo apt install ./discord-nowcast_amd64.deb` |
-| [Fedora / openSUSE (.rpm)](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.x86_64.rpm) | Fedora · `sudo dnf install ./discord-nowcast.x86_64.rpm` <br> openSUSE · `sudo zypper install ./discord-nowcast.x86_64.rpm` |
-| [AppImage](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-x86_64.AppImage) | `chmod +x discord-nowcast-x86_64.AppImage && ./discord-nowcast-x86_64.AppImage` |
-| [Standalone binary](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-amd64) | `chmod +x discord-nowcast-linux-amd64 && ./discord-nowcast-linux-amd64` |
+| [Debian / Ubuntu (.deb)](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast_amd64.deb) | `sudo apt install ./discord-nowcast_amd64.deb` |
+| [Fedora / openSUSE (.rpm)](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast.x86_64.rpm) | Fedora · `sudo dnf install ./discord-nowcast.x86_64.rpm` <br> openSUSE · `sudo zypper install ./discord-nowcast.x86_64.rpm` |
+| [AppImage](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-x86_64.AppImage) | `chmod +x discord-nowcast-x86_64.AppImage && ./discord-nowcast-x86_64.AppImage` |
+| [Standalone binary](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-linux-amd64) | `chmod +x discord-nowcast-linux-amd64 && ./discord-nowcast-linux-amd64` |
 
-ARM64 builds include [.deb](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_arm64.deb), [.rpm](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.aarch64.rpm) and a [standalone binary](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-arm64). After installing a package, launch Nowcast from the applications menu and play a track. On GNOME, enable [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). For a missing activity, run `discord-nowcast --diagnostics`.
+ARM64 builds include [.deb](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast_arm64.deb), [.rpm](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast.aarch64.rpm) and a [standalone binary](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-linux-arm64). After installing a package, launch Nowcast from the applications menu and play a track. On GNOME, enable [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). For a missing activity, run `discord-nowcast --diagnostics`.
 
 ## Privacy
 
