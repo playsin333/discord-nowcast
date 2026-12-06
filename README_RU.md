@@ -6,7 +6,7 @@
 
 # Nowcast
 
-**Nowcast 2.0 для Windows** · [Установка и возможности](https://discord-nowcast.ru/install.html) · [Скачать](https://github.com/playsin333/discord-nowcast/releases/tag/v2.0.0)
+Сборки Windows в этом репозитории устарели. [Скачать актуальную версию Nowcast для Windows можно на официальном сайте](https://discord-nowcast.ru/).
 
 Музыка и видео из плеера в профиле Discord
 
@@ -20,7 +20,7 @@
 
 Nowcast берёт сведения о воспроизведении из системы и показывает их в вашем профиле Discord. Для трека из AIMP это могут быть название, исполнитель и обложка, а для видео с YouTube — активность «Смотрит». В меню у часов можно выбрать, какие плееры видны в профиле, или скрыть активность на час.
 
-**[Скачать для Windows](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.exe)** · [Пакеты Linux](#linux) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](CHANGELOG_RU.md)
+**[Скачать для Windows](https://discord-nowcast.ru/)** · [Пакеты Linux](#linux) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](CHANGELOG_RU.md)
 
 ## Что увидят в профиле
 
@@ -39,7 +39,7 @@ Nowcast берёт сведения о воспроизведении из си�
 
 ## Windows
 
-1. Скачайте [discord-nowcast.exe](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.exe) в постоянную папку.
+1. Скачайте [Nowcast для Windows](https://discord-nowcast.ru/) в постоянную папку.
 2. Запустите файл и выберите, нужен ли автозапуск. Настройки открываются через значок ворона у часов.
 3. Включите трек. Откройте «Что видит Windows» в меню у часов и убедитесь, что плеер передаёт данные. Затем откройте свой профиль Discord.
 
