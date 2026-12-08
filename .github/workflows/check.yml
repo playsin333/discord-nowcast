@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '24'
       - name: Worker tests
-        run: node --test server/worker.test.mjs
+        run: node --test server/worker.test.mjs server/personal-worker/worker.test.mjs
       - name: VPS storage tests
         run: |
           sudo apt-get update -qq

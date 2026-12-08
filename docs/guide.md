@@ -2,6 +2,18 @@
 
 # User guide
 
+<a id="image-host"></a>
+## Where to host artwork
+
+Text activity only needs the Discord desktop app. For uploads from your device, choose one option.
+
+- **Your VPS.** Run the [image service](../server/vps/README.md) and set its public HTTPS origin as `PUBLIC_ORIGIN` on the server.
+- **Cloudflare Free.** Deploy the [personal Worker with KV](../server/personal-worker/README.md). No VPS or custom domain is required. The free plan includes up to 1,000 KV writes a day.
+
+On Windows, open **Edit environment variables for your account**. Set `NOWCAST_IMAGE_ORIGIN` to the HTTPS origin with no path. For the Worker, set `NOWCAST_IMAGE_TOKEN` to the same value as its `UPLOAD_TOKEN` secret. On Linux, set the same variables in your desktop session. Quit Nowcast from the tray, reopen it, select a local picture and check your Discord profile.
+
+
+
 [Installation and requirements](../README.md)
 
 ## Troubleshooting
