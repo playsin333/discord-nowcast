@@ -18,6 +18,8 @@ namespace Nowcast
 
         static int Main()
         {
+            Environment.SetEnvironmentVariable("NOWCAST_IMAGE_ORIGIN", "https://images.example.test");
+            Environment.SetEnvironmentVariable("NOWCAST_IMAGE_TOKEN", null);
             // Tests must never overwrite the user's real fallback picture or log.
             var testFolder = Path.Combine(Path.GetTempPath(), "nowcast-tests-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(testFolder);

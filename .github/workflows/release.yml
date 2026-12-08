@@ -11,6 +11,7 @@ on:
       - linux/**
       - assets/icon.ico
       - assets/icon.png
+      - installer/**
       - build.ps1
       - CHANGELOG.md
       - .github/workflows/release.yml
@@ -58,10 +59,20 @@ jobs:
         shell: pwsh
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tests/run.ps1
 
+      - name: Package per-user installer
+        shell: pwsh
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'NSIS/makensis.exe'
+          if (!(Test-Path $compiler)) { choco install nsis -y --no-progress }
+          & $compiler /V2 installer/community.nsi
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: discord-nowcast.exe
+          path: |
+            Nowcast-Setup.exe
+            discord-nowcast.exe
 
   linux:
     needs: version
@@ -113,4 +124,6 @@ jobs:
             found { print }
           ' CHANGELOG.md | sed '/./,$!d' > notes.md
           [ -s notes.md ] || echo "Version $VERSION" > notes.md
-          gh release create "v$VERSION" files/* --target "$GITHUB_SHA" --title "discord-nowcast $VERSION" --notes-file notes.md
+          (cd files && sha256sum -- * > ../SHA256SUMS.txt)
+          mv SHA256SUMS.txt files/
+          gh release create "v$VERSION" files/* --draft --target "$GITHUB_SHA" --title "discord-nowcast $VERSION" --notes-file notes.md

@@ -12,3 +12,7 @@ server/vps/*access.txt
 server/vps/provision.sh
 server/vps/verify_https.py
 server/vps/verify_cloudflare.py
+
+Nowcast-Setup.exe
+.wrangler/
+.dev.vars

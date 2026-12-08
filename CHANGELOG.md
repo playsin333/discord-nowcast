@@ -2,6 +2,10 @@
 
 # Changelog
 
+## 2.0.1
+
+The Windows installer adds Nowcast Community to Start. Local artwork can use your VPS or your personal Cloudflare Worker. Release assets include SHA-256 checksums.
+
 ## 1.7.2
 
 Windows and Linux check the announcement feed ten seconds after startup. Each client remembers the last message it displayed. Turning off update checks also turns off announcements. A feed outage does not interrupt playback detection.

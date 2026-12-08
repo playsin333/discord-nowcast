@@ -8,9 +8,18 @@ namespace Nowcast
     static class Hosts
     {
         public static readonly HttpClient Http = Client();
-        internal static HttpClient UploadHttp = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-        public const string Own = "https://nowcast-covers.playsin333.workers.dev";
-        public const string Reserve = "https://nowcast.85-192-42-111.sslip.io:10443";
+        internal static HttpClient UploadHttp = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(30) };
+        internal static string Reserve
+        {
+            get {
+                Uri uri;
+                var configured = Environment.GetEnvironmentVariable("NOWCAST_IMAGE_ORIGIN");
+                if (!Uri.TryCreate(configured, UriKind.Absolute, out uri) || uri.Scheme != "https" ||
+                    uri.UserInfo.Length != 0 || uri.AbsolutePath != "/" || uri.Query.Length != 0 || uri.Fragment.Length != 0)
+                    throw new InvalidOperationException("Set NOWCAST_IMAGE_ORIGIN to your HTTPS image service.");
+                return uri.GetLeftPart(UriPartial.Authority);
+            }
+        }
         static HttpClient Client()
         {
             var client = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
@@ -44,6 +53,9 @@ namespace Nowcast
             {
                 content.Headers.TryAddWithoutValidation("Content-Type", GifImage.IsGif(image) ? "image/gif" : IsPng(image) ? "image/png" : "image/jpeg");
                 request.Content = content;
+                var uploadKey = Environment.GetEnvironmentVariable("NOWCAST_IMAGE_TOKEN");
+                if (!string.IsNullOrEmpty(uploadKey))
+                    request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", uploadKey);
                 request.Headers.TryAddWithoutValidation("User-Agent", "discord-nowcast/" + Program.Version);
                 if (query == "?kind=own")
                 {

@@ -6,7 +6,6 @@
 
 # Nowcast
 
-Windows builds in this repository are outdated. [Get the current version of Nowcast for Windows from the official website](https://discord-nowcast.ru/).
 
 Discord Rich Presence for desktop media players
 
@@ -20,7 +19,7 @@ Discord Rich Presence for desktop media players
 
 Nowcast reads playback information from your desktop and shows it on your Discord profile. A track in AIMP can show its title, artist and album cover. A YouTube video can appear as a Watching activity. You can choose which players to share and hide your activity for an hour from the tray.
 
-**[Download for Windows](https://discord-nowcast.ru/)** · [Linux packages](#linux) · [Settings and diagnostics](docs/guide.md) · [Release notes](CHANGELOG.md)
+**[Download for Windows](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Setup.exe)** · [Linux packages](#linux) · [Settings and diagnostics](docs/guide.md) · [Release notes](CHANGELOG.md)
 
 ## What appears on your profile
 
@@ -39,11 +38,13 @@ Run the Discord desktop client in the same user session. In Discord, open **User
 
 ## Windows
 
-1. Download [Nowcast for Windows](https://discord-nowcast.ru/) and save it in a folder you plan to keep.
-2. Run the executable and choose whether to start Nowcast with Windows. Open the raven icon in the notification area to change settings.
+1. Download [Nowcast-Setup.exe](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Setup.exe), click **Install**, then open **Nowcast Community** from Start.
+2. Open the raven icon in the tray to choose your players.
 3. Play a track. Open **What Windows sees** in the tray menu to check that your player is reporting it, then open your Discord profile to see the activity.
 
-To update, quit Nowcast from its tray menu, replace the executable with the new release and start it again. Settings stay in `%APPDATA%\discord-nowcast`.
+To update, quit Nowcast from the tray and run the new installer. Settings stay in `%APPDATA%\discord-nowcast`.
+
+Track titles and artists work without a server. To upload local artwork, choose [your own VPS or a free Cloudflare Worker](docs/guide.md#image-host).
 
 ## Linux
 

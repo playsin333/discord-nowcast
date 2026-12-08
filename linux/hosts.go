@@ -6,14 +6,31 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
+	"os"
 	"regexp"
 	"strings"
 	"time"
 )
 
-// Pictures upload directly to the VPS, which enforces moderation.
-var reserveHost = "https://nowcast.85-192-42-111.sslip.io:10443"
-var uploadClient = &http.Client{Timeout: 30 * time.Second}
+// Upload only to the HTTPS image service selected by the user.
+var reserveHost = configuredImageOrigin()
+
+func configuredImageOrigin() string {
+	u, err := url.Parse(os.Getenv("NOWCAST_IMAGE_ORIGIN"))
+	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil ||
+		(u.Path != "" && u.Path != "/") || u.RawQuery != "" || u.Fragment != "" || u.ForceQuery {
+		return ""
+	}
+	return "https://" + u.Host
+}
+
+var uploadClient = &http.Client{
+	Timeout: 30 * time.Second,
+	CheckRedirect: func(req *http.Request, via []*http.Request) error {
+		return http.ErrUseLastResponse
+	},
+}
 
 // Searches for metadata can take longer than cover uploads.
 var httpClient = &http.Client{Timeout: 20 * time.Second}
@@ -34,6 +51,9 @@ func uploadManaged(image []byte, query string) (Uploaded, error) {
 }
 
 func uploadManagedSlot(image []byte, query, slot string) (Uploaded, error) {
+	if reserveHost == "" {
+		return Uploaded{}, errors.New("set NOWCAST_IMAGE_ORIGIN to your HTTPS image service")
+	}
 	url, err := toManagedSlot(reserveHost, image, query, slot)
 	if err != nil {
 		return Uploaded{}, err
@@ -86,6 +106,9 @@ func toManagedSlot(origin string, image []byte, query, slot string) (string, err
 		request.Header.Set("X-Nowcast-Client", token)
 	}
 	request.Header.Set("Content-Type", kind)
+	if key := os.Getenv("NOWCAST_IMAGE_TOKEN"); key != "" {
+		request.Header.Set("Authorization", "Bearer "+key)
+	}
 	response, err := uploadClient.Do(request)
 	if err != nil {
 		return "", err
