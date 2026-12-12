@@ -6,7 +6,7 @@
 
 # Nowcast
 
-Музыка и видео из плеера в профиле Discord
+Музыка, профили и свои статусы для Discord
 
 [![release](https://img.shields.io/github/v/release/playsin333/discord-nowcast?color=5865f2)](https://github.com/playsin333/discord-nowcast/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/playsin333/discord-nowcast/total?color=3d3c38)](https://github.com/playsin333/discord-nowcast/releases)
@@ -15,11 +15,11 @@
 
 </div>
 
-Nowcast берёт сведения о воспроизведении из системы и показывает их в вашем профиле Discord. Для трека из AIMP это могут быть название, исполнитель и обложка, а для видео с YouTube — активность «Смотрит». В меню у часов можно выбрать, какие плееры видны в профиле, или скрыть активность на час.
+Nowcast показывает в Discord трек из плеера, видео или ваш статус. В каталоге можно выбрать готовое оформление, сохранить баннер и аватар, изменить подпись и посмотреть результат перед показом.
 
 **[Скачать для Windows с сайта](https://discord-nowcast.ru/)** · **[Скачать с GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Переносная версия](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-На сайте версия может быть новее. [Выпуски на GitHub](https://github.com/playsin333/discord-nowcast/releases/latest) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](CHANGELOG_RU.md)
+[Nowcast 2.2](https://github.com/playsin333/discord-nowcast/releases/tag/v2.2.0) · [Выпуски на GitHub](https://github.com/playsin333/discord-nowcast/releases/latest) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](CHANGELOG_RU.md)
 
 ## Что увидят в профиле
 
@@ -31,10 +31,10 @@ Nowcast берёт сведения о воспроизведении из си�
 
 | Платформа | Источник данных | Настройки |
 | --- | --- | --- |
-| Windows 10 (1809+) / 11 · .NET Framework 4.8 | Плеер или браузер с поддержкой системных медиасессий Windows | Окно настроек и предпросмотр в меню у часов |
-| Linux · x86-64 / ARM64 | Графический сеанс с D-Bus и плеер с поддержкой MPRIS | Настройки доступны через меню в трее |
+| Windows 10 (1809+) / 11 · .NET Framework 4.8 | Плеер или браузер с поддержкой системных медиасессий Windows | Предпросмотр и настройки в приложении |
+| Linux · x86-64 / ARM64 | Графический сеанс с D-Bus и плеер с поддержкой MPRIS | Для окна нужен Python 3 с Tk |
 
-Запустите настольный Discord в том же сеансе пользователя. В Discord откройте **Настройки пользователя → Конфиденциальность активности** и разрешите показывать активность. Веб-версия Discord не принимает локальные обновления Rich Presence. При русском языке системы Nowcast использует русский интерфейс, в остальных случаях — английский.
+Запустите настольный Discord в том же сеансе пользователя. В Discord откройте **Настройки пользователя → Конфиденциальность активности** и разрешите показывать активность. Веб-версия Discord не принимает локальные обновления Rich Presence.
 
 ## Windows
 
@@ -42,33 +42,25 @@ Nowcast берёт сведения о воспроизведении из си�
 2. Запустите настольный Discord, включите музыку и выберите источник в Nowcast. Проверьте активность в своём профиле Discord.
 3. Перед обновлением полностью закройте Nowcast через меню в трее. Проверьте версию и [контрольные суммы SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) из того же выпуска.
 
-Исходники в этом репозитории и готовый выпуск для Windows могут различаться. Для установки используйте файлы из раздела **Assets**.
+Для установки Nowcast 2.2 выберите готовые файлы в **Assets**. В автоматических архивах **Source code** лежит открытый проект версии 1.7.2.
 
 ## Linux
 
-Скачайте пакет из [выпусков Nowcast](https://github.com/playsin333/discord-nowcast/releases). В терминале выполните `uname -m`. Для x86_64 выбирайте amd64 или x86_64, для aarch64 — arm64 или aarch64. Для Debian и Ubuntu нужен DEB, для Fedora — RPM. Сверьте SHA-256 файла с контрольной суммой из того же выпуска.
+Выполните `uname -m`, чтобы узнать архитектуру процессора. Скачайте файл из нужного столбца и сверьте его [SHA-256](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/SHA256SUMS.txt).
+
+| Система | x86-64 | ARM64 |
+|---|---|---|
+| Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast_arm64.deb) |
+| Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast.aarch64.rpm) |
+| Отдельный файл | [amd64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast-linux-arm64) |
+
+Откройте DEB или RPM в менеджере пакетов. Для отдельного файла разрешите запуск в его свойствах. В GNOME для значка в трее может понадобиться расширение AppIndicator.
 
 В Nowcast 2.2 для Linux предусмотрены графическое окно, каталог, три локальных профиля и три статуса. Для окна нужен Python 3 с Tk. Музыка определяется через MPRIS, а Discord подключается через локальный RPC. В Vesktop включите arRPC.
 
-В версии 2.2 для Windows и Linux показ в Discord включается отдельно. При включённом показе Nowcast передаёт серверу текст активности, приложение, обложку и ссылки. Модераторы видят их до шести часов. Для блокировок используется идентификатор установки. Черновики хранятся на компьютере.
-
-<details>
-<summary>Архив Linux 1.7.2 и команды установки</summary>
-
-Выберите пакет под свой дистрибутив и процессор на [странице Linux 1.7.2](https://github.com/playsin333/discord-nowcast/releases/tag/v1.7.2). Команды ниже рассчитаны на x86-64. Выполняйте их из папки со скачанным файлом.
-
-| Скачать | Установка или запуск |
-| --- | --- |
-| [Debian / Ubuntu (.deb)](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast_amd64.deb) | `sudo apt install ./discord-nowcast_amd64.deb` |
-| [Fedora / openSUSE (.rpm)](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast.x86_64.rpm) | Fedora · `sudo dnf install ./discord-nowcast.x86_64.rpm` <br> openSUSE · `sudo zypper install ./discord-nowcast.x86_64.rpm` |
-| [AppImage](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-x86_64.AppImage) | `chmod +x discord-nowcast-x86_64.AppImage && ./discord-nowcast-x86_64.AppImage` |
-| [Отдельный бинарник](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-linux-amd64) | `chmod +x discord-nowcast-linux-amd64 && ./discord-nowcast-linux-amd64` |
-
-Для ARM64 доступны [.deb](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast_arm64.deb), [.rpm](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast.aarch64.rpm) и [отдельный бинарник](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-linux-arm64). После установки пакета запустите Nowcast из меню приложений и включите трек. Чтобы увидеть значок в GNOME, включите [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Если активность не появилась, выполните `discord-nowcast --diagnostics`.
-
-</details>
-
 ## Приватность
+
+В версии 2.2 для Windows и Linux показ в Discord включается отдельно. При включённом показе Nowcast передаёт серверу текст активности, приложение, обложку и ссылки. Модераторы видят их до шести часов. Для блокировок используется идентификатор установки. Черновики хранятся на компьютере.
 
 Сборка из открытого кода передаёт активность в локальный клиент Discord. Поиск текста песни отправляет данные трека в LRCLIB, поиск обложки — в iTunes. На сервере Nowcast обложки плеера хранятся час с последней загрузки, выбранные вручную картинки — шесть часов. Вместе с выбранной картинкой передаётся имя пользователя Discord для модерации. Пока изображение используется, срок может продлеваться.
 
@@ -90,7 +82,7 @@ go vet ./...
 LANG=C.UTF-8 dbus-run-session -- go test -race -count=1 ./...
 ```
 
-[Windows (C#)](src/) · [Linux (Go)](linux/) · [Сервер изображений и его настройка](server/vps/README_RU.md) · [Проверки CI](.github/workflows/check.yml) · [Лицензия](LICENSE)
+[Windows (C#)](src/) · [Linux (Go)](linux/) · [Сервер изображений и его настройка](server/vps/README_RU.md) · [Проверки CI](.github/workflows/check.yml)
 
 ## Помощь и обратная связь
 

@@ -1,3 +1,28 @@
+Nowcast
+Copyright (c) 2026 playsin
+
+Scope
+
+No new license is granted here for original material added by playsin
+after commit a33c89d6def27d590ba0df8f153207576a25d64c. All rights in
+those additions are reserved unless a separate license applies.
+
+Previously released material
+
+The source and documentation published under the terms below through
+that commit remain available on those terms. This notice does not
+withdraw permissions already granted for any version. The original
+notice is included here for anyone copying or redistributing those files.
+
+Separate distributions
+
+For software supplied as downloadable packages, see the notices included
+with the particular package. Third-party components retain the terms
+provided by their respective copyright holders.
+
+Original notice for the previously published material
+-----------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 playsin

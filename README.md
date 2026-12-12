@@ -6,7 +6,7 @@
 
 # Nowcast
 
-Discord Rich Presence for desktop media players
+Music, profiles and custom activities for Discord
 
 [![release](https://img.shields.io/github/v/release/playsin333/discord-nowcast?color=5865f2)](https://github.com/playsin333/discord-nowcast/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/playsin333/discord-nowcast/total?color=3d3c38)](https://github.com/playsin333/discord-nowcast/releases)
@@ -15,11 +15,11 @@ Discord Rich Presence for desktop media players
 
 </div>
 
-Nowcast reads playback information from your desktop and shows it on your Discord profile. A track in AIMP can show its title, artist and album cover. A YouTube video can appear as a Watching activity. You can choose which players to share and hide your activity for an hour from the tray.
+Nowcast shows a track, a video or your own activity in Discord. Browse the profile catalogue, save a banner and avatar, edit the text and preview your activity before you share it.
 
 **[Download for Windows](https://discord-nowcast.ru/)** · **[Download from GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Portable ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-The website may have a newer build. [GitHub releases](https://github.com/playsin333/discord-nowcast/releases/latest) · [Settings and diagnostics](docs/guide.md) · [Release notes](CHANGELOG.md)
+[Nowcast 2.2](https://github.com/playsin333/discord-nowcast/releases/tag/v2.2.0) · [GitHub releases](https://github.com/playsin333/discord-nowcast/releases/latest) · [Settings and diagnostics](docs/guide.md) · [Release notes](CHANGELOG.md)
 
 ## What appears on your profile
 
@@ -31,10 +31,10 @@ The website may have a newer build. [GitHub releases](https://github.com/playsin
 
 | Platform | Playback source | Settings |
 | --- | --- | --- |
-| Windows 10 (1809+) / 11 · .NET Framework 4.8 | A player or browser that reports a Windows media session | Settings and activity preview in the tray menu |
-| Linux · x86-64 / ARM64 | A desktop session with D-Bus and an MPRIS player | Settings are available from the tray menu |
+| Windows 10 (1809+) / 11 · .NET Framework 4.8 | A player or browser that reports a Windows media session | Activity preview and settings in the app |
+| Linux · x86-64 / ARM64 | A desktop session with D-Bus and an MPRIS player | Python 3 with Tk for the window |
 
-Run the Discord desktop client in the same user session. In Discord, open **User Settings → Activity Privacy** and enable activity sharing. The web client cannot receive local Rich Presence updates. Nowcast uses Russian on Russian-language systems and English elsewhere.
+Run the Discord desktop client in the same user session. In Discord, open **User Settings → Activity Privacy** and enable activity sharing. The web client cannot receive local Rich Presence updates.
 
 ## Windows
 
@@ -42,33 +42,25 @@ Run the Discord desktop client in the same user session. In Discord, open **User
 2. Open Discord desktop, play a track and choose the source in Nowcast. Check your activity on your Discord profile.
 3. Quit Nowcast from the tray before updating. Check the version and [SHA-256 checksums](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) for the same release.
 
-The repository source and the Windows binaries can differ. Use the files under **Assets** to install Nowcast.
+Install Nowcast 2.2 using the files under **Assets**. The automatic **Source code** archives contain the older public 1.7.2 project.
 
 ## Linux
 
-Choose the package for your system in [Nowcast releases](https://github.com/playsin333/discord-nowcast/releases). Run `uname -m` to check your CPU. Use amd64 or x86_64 for x86_64 and arm64 or aarch64 for aarch64. Debian and Ubuntu use DEB packages. Fedora uses RPM packages. Verify the SHA-256 checksum against the same release.
+Run `uname -m` to identify your processor. Pick a file from the matching column and verify its [SHA-256](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/SHA256SUMS.txt).
+
+| System | x86-64 | ARM64 |
+|---|---|---|
+| Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast_arm64.deb) |
+| Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast.aarch64.rpm) |
+| Standalone | [amd64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast-linux-arm64) |
+
+Open the DEB or RPM in your package manager. For the standalone file, enable execution in its properties. GNOME may require the AppIndicator extension for the tray icon.
 
 Nowcast 2.2 for Linux includes a graphical window, a catalogue, three local profiles and three status slots. The window needs Python 3 with Tk. Music detection uses MPRIS and Discord connects via local RPC. Enable arRPC in Vesktop.
 
-In version 2.2 on Windows and Linux, Discord sharing is off until you enable it. Sharing sends activity text, app, artwork and links to the server. Moderators can see them for up to six hours. An installation ID is used for bans. Drafts stay on your computer.
-
-<details>
-<summary>Linux 1.7.2 archive and installation commands</summary>
-
-Download the package for your distribution and processor from the [Linux 1.7.2 release page](https://github.com/playsin333/discord-nowcast/releases/tag/v1.7.2). For x86-64, run the matching command from the download directory.
-
-| Download | Install or run |
-| --- | --- |
-| [Debian / Ubuntu (.deb)](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast_amd64.deb) | `sudo apt install ./discord-nowcast_amd64.deb` |
-| [Fedora / openSUSE (.rpm)](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast.x86_64.rpm) | Fedora · `sudo dnf install ./discord-nowcast.x86_64.rpm` <br> openSUSE · `sudo zypper install ./discord-nowcast.x86_64.rpm` |
-| [AppImage](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-x86_64.AppImage) | `chmod +x discord-nowcast-x86_64.AppImage && ./discord-nowcast-x86_64.AppImage` |
-| [Standalone binary](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-linux-amd64) | `chmod +x discord-nowcast-linux-amd64 && ./discord-nowcast-linux-amd64` |
-
-ARM64 builds include [.deb](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast_arm64.deb), [.rpm](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast.aarch64.rpm) and a [standalone binary](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-linux-arm64). After installing a package, launch Nowcast from the applications menu and play a track. On GNOME, enable [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). For a missing activity, run `discord-nowcast --diagnostics`.
-
-</details>
-
 ## Privacy
+
+In version 2.2 on Windows and Linux, Discord sharing is off until you enable it. Sharing sends activity text, app, artwork and links to the server. Moderators can see them for up to six hours. An installation ID is used for bans. Drafts stay on your computer.
 
 The open-source client sends activity to the local Discord client. Optional lyrics and cover lookups send track details to LRCLIB and iTunes respectively. Player artwork uploaded to the Nowcast image service expires one hour after its last upload. Manually selected pictures expire after six hours and include your Discord username for moderation. Images can be renewed while in use.
 
@@ -90,7 +82,7 @@ go vet ./...
 LANG=C.UTF-8 dbus-run-session -- go test -race -count=1 ./...
 ```
 
-[Windows (C#)](src/) · [Linux (Go)](linux/) · [Image service and operations](server/vps/README.md) · [CI checks](.github/workflows/check.yml) · [License](LICENSE)
+[Windows (C#)](src/) · [Linux (Go)](linux/) · [Image service and operations](server/vps/README.md) · [CI checks](.github/workflows/check.yml)
 
 ## Help and feedback
 
