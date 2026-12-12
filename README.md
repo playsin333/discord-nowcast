@@ -6,21 +6,20 @@
 
 # Nowcast
 
-Windows builds in this repository are outdated. [Get the current version of Nowcast for Windows from the official website](https://discord-nowcast.ru/).
-
 Discord Rich Presence for desktop media players
 
 [![release](https://img.shields.io/github/v/release/playsin333/discord-nowcast?color=5865f2)](https://github.com/playsin333/discord-nowcast/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/playsin333/discord-nowcast/total?color=3d3c38)](https://github.com/playsin333/discord-nowcast/releases)
-![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20%28beta%29-3d3c38)
+![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux-3d3c38)
 [![discord](https://img.shields.io/badge/discord-server-5865f2)](https://discord.gg/udz3TTZgPD)
-[![license](https://img.shields.io/badge/license-MIT-3d3c38)](LICENSE)
 
 </div>
 
 Nowcast reads playback information from your desktop and shows it on your Discord profile. A track in AIMP can show its title, artist and album cover. A YouTube video can appear as a Watching activity. You can choose which players to share and hide your activity for an hour from the tray.
 
-**[Download for Windows](https://discord-nowcast.ru/)** · [Linux packages](#linux) · [Settings and diagnostics](docs/guide.md) · [Release notes](CHANGELOG.md)
+**[Download for Windows](https://discord-nowcast.ru/)** · **[Download from GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Portable ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
+
+The website may have a newer build. [GitHub releases](https://github.com/playsin333/discord-nowcast/releases/latest) · [Settings and diagnostics](docs/guide.md) · [Release notes](CHANGELOG.md)
 
 ## What appears on your profile
 
@@ -33,21 +32,30 @@ Nowcast reads playback information from your desktop and shows it on your Discor
 | Platform | Playback source | Settings |
 | --- | --- | --- |
 | Windows 10 (1809+) / 11 · .NET Framework 4.8 | A player or browser that reports a Windows media session | Settings and activity preview in the tray menu |
-| Linux (beta) · x86-64 / ARM64 | A desktop session with D-Bus and an MPRIS player | The tray menu opens the JSON configuration file |
+| Linux · x86-64 / ARM64 | A desktop session with D-Bus and an MPRIS player | Settings are available from the tray menu |
 
 Run the Discord desktop client in the same user session. In Discord, open **User Settings → Activity Privacy** and enable activity sharing. The web client cannot receive local Rich Presence updates. Nowcast uses Russian on Russian-language systems and English elsewhere.
 
 ## Windows
 
-1. Download [Nowcast for Windows](https://discord-nowcast.ru/) and save it in a folder you plan to keep.
-2. Run the executable and choose whether to start Nowcast with Windows. Open the raven icon in the notification area to change settings.
-3. Play a track. Open **What Windows sees** in the tray menu to check that your player is reporting it, then open your Discord profile to see the activity.
+1. Download [Nowcast.exe](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe) and run the installer. To use the portable build, extract the entire [ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) and open Nowcast.exe in the Nowcast folder.
+2. Open Discord desktop, play a track and choose the source in Nowcast. Check your activity on your Discord profile.
+3. Quit Nowcast from the tray before updating. Check the version and [SHA-256 checksums](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) for the same release.
 
-To update, quit Nowcast from its tray menu, replace the executable with the new release and start it again. Settings stay in `%APPDATA%\discord-nowcast`.
+The repository source and the Windows binaries can differ. Use the files under **Assets** to install Nowcast.
 
 ## Linux
 
-Download the package for your distribution and processor from the [release page](https://github.com/playsin333/discord-nowcast/releases/latest). For x86-64, run the matching command from the download directory.
+Choose the package for your system in [Nowcast releases](https://github.com/playsin333/discord-nowcast/releases). Run `uname -m` to check your CPU. Use amd64 or x86_64 for x86_64 and arm64 or aarch64 for aarch64. Debian and Ubuntu use DEB packages. Fedora uses RPM packages. Verify the SHA-256 checksum against the same release.
+
+Nowcast 2.2 for Linux includes a graphical window, a catalogue, three local profiles and three status slots. The window needs Python 3 with Tk. Music detection uses MPRIS and Discord connects via local RPC. Enable arRPC in Vesktop.
+
+In version 2.2 on Windows and Linux, Discord sharing is off until you enable it. Sharing sends activity text, app, artwork and links to the server. Moderators can see them for up to six hours. An installation ID is used for bans. Drafts stay on your computer.
+
+<details>
+<summary>Linux 1.7.2 archive and installation commands</summary>
+
+Download the package for your distribution and processor from the [Linux 1.7.2 release page](https://github.com/playsin333/discord-nowcast/releases/tag/v1.7.2). For x86-64, run the matching command from the download directory.
 
 | Download | Install or run |
 | --- | --- |
@@ -58,9 +66,11 @@ Download the package for your distribution and processor from the [release page]
 
 ARM64 builds include [.deb](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast_arm64.deb), [.rpm](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast.aarch64.rpm) and a [standalone binary](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-linux-arm64). After installing a package, launch Nowcast from the applications menu and play a track. On GNOME, enable [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). For a missing activity, run `discord-nowcast --diagnostics`.
 
+</details>
+
 ## Privacy
 
-Nowcast sends activity to the local Discord client. Optional lyrics and cover lookups send track details to LRCLIB and iTunes respectively. Player artwork uploaded to the Nowcast image service expires one hour after its last upload. Manually selected pictures expire after six hours and include your Discord username for moderation. Images can be renewed while in use. Custom-status text goes only to Discord.
+The open-source client sends activity to the local Discord client. Optional lyrics and cover lookups send track details to LRCLIB and iTunes respectively. Player artwork uploaded to the Nowcast image service expires one hour after its last upload. Manually selected pictures expire after six hours and include your Discord username for moderation. Images can be renewed while in use.
 
 ## Development
 
@@ -80,7 +90,7 @@ go vet ./...
 LANG=C.UTF-8 dbus-run-session -- go test -race -count=1 ./...
 ```
 
-[Windows (C#)](src/) · [Linux (Go)](linux/) · [Image service and operations](server/vps/README.md) · [CI checks](.github/workflows/check.yml) · [MIT license](LICENSE)
+[Windows (C#)](src/) · [Linux (Go)](linux/) · [Image service and operations](server/vps/README.md) · [CI checks](.github/workflows/check.yml) · [License](LICENSE)
 
 ## Help and feedback
 

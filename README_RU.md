@@ -6,21 +6,20 @@
 
 # Nowcast
 
-Сборки Windows в этом репозитории устарели. [Скачать актуальную версию Nowcast для Windows можно на официальном сайте](https://discord-nowcast.ru/).
-
 Музыка и видео из плеера в профиле Discord
 
 [![release](https://img.shields.io/github/v/release/playsin333/discord-nowcast?color=5865f2)](https://github.com/playsin333/discord-nowcast/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/playsin333/discord-nowcast/total?color=3d3c38)](https://github.com/playsin333/discord-nowcast/releases)
-![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20%28beta%29-3d3c38)
+![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux-3d3c38)
 [![discord](https://img.shields.io/badge/discord-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80-5865f2)](https://discord.gg/udz3TTZgPD)
-[![license](https://img.shields.io/badge/license-MIT-3d3c38)](LICENSE)
 
 </div>
 
 Nowcast берёт сведения о воспроизведении из системы и показывает их в вашем профиле Discord. Для трека из AIMP это могут быть название, исполнитель и обложка, а для видео с YouTube — активность «Смотрит». В меню у часов можно выбрать, какие плееры видны в профиле, или скрыть активность на час.
 
-**[Скачать для Windows](https://discord-nowcast.ru/)** · [Пакеты Linux](#linux) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](CHANGELOG_RU.md)
+**[Скачать для Windows с сайта](https://discord-nowcast.ru/)** · **[Скачать с GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Переносная версия](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
+
+На сайте версия может быть новее. [Выпуски на GitHub](https://github.com/playsin333/discord-nowcast/releases/latest) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](CHANGELOG_RU.md)
 
 ## Что увидят в профиле
 
@@ -33,21 +32,30 @@ Nowcast берёт сведения о воспроизведении из си�
 | Платформа | Источник данных | Настройки |
 | --- | --- | --- |
 | Windows 10 (1809+) / 11 · .NET Framework 4.8 | Плеер или браузер с поддержкой системных медиасессий Windows | Окно настроек и предпросмотр в меню у часов |
-| Linux (бета) · x86-64 / ARM64 | Графический сеанс с D-Bus и плеер с поддержкой MPRIS | Меню в трее открывает файл настроек JSON |
+| Linux · x86-64 / ARM64 | Графический сеанс с D-Bus и плеер с поддержкой MPRIS | Настройки доступны через меню в трее |
 
 Запустите настольный Discord в том же сеансе пользователя. В Discord откройте **Настройки пользователя → Конфиденциальность активности** и разрешите показывать активность. Веб-версия Discord не принимает локальные обновления Rich Presence. При русском языке системы Nowcast использует русский интерфейс, в остальных случаях — английский.
 
 ## Windows
 
-1. Скачайте [Nowcast для Windows](https://discord-nowcast.ru/) в постоянную папку.
-2. Запустите файл и выберите, нужен ли автозапуск. Настройки открываются через значок ворона у часов.
-3. Включите трек. Откройте «Что видит Windows» в меню у часов и убедитесь, что плеер передаёт данные. Затем откройте свой профиль Discord.
+1. Скачайте [Nowcast.exe](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe) и запустите установщик. Для переносной версии распакуйте [ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) целиком и откройте Nowcast.exe из папки Nowcast.
+2. Запустите настольный Discord, включите музыку и выберите источник в Nowcast. Проверьте активность в своём профиле Discord.
+3. Перед обновлением полностью закройте Nowcast через меню в трее. Проверьте версию и [контрольные суммы SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) из того же выпуска.
 
-Чтобы обновиться, закройте Nowcast через меню у часов, замените EXE файлом из нового релиза и снова запустите программу. Настройки сохраняются в `%APPDATA%\discord-nowcast`.
+Исходники в этом репозитории и готовый выпуск для Windows могут различаться. Для установки используйте файлы из раздела **Assets**.
 
 ## Linux
 
-Выберите пакет под свой дистрибутив и процессор на [странице релиза](https://github.com/playsin333/discord-nowcast/releases/latest). Команды ниже рассчитаны на x86-64. Выполняйте их из папки со скачанным файлом.
+Скачайте пакет из [выпусков Nowcast](https://github.com/playsin333/discord-nowcast/releases). В терминале выполните `uname -m`. Для x86_64 выбирайте amd64 или x86_64, для aarch64 — arm64 или aarch64. Для Debian и Ubuntu нужен DEB, для Fedora — RPM. Сверьте SHA-256 файла с контрольной суммой из того же выпуска.
+
+В Nowcast 2.2 для Linux предусмотрены графическое окно, каталог, три локальных профиля и три статуса. Для окна нужен Python 3 с Tk. Музыка определяется через MPRIS, а Discord подключается через локальный RPC. В Vesktop включите arRPC.
+
+В версии 2.2 для Windows и Linux показ в Discord включается отдельно. При включённом показе Nowcast передаёт серверу текст активности, приложение, обложку и ссылки. Модераторы видят их до шести часов. Для блокировок используется идентификатор установки. Черновики хранятся на компьютере.
+
+<details>
+<summary>Архив Linux 1.7.2 и команды установки</summary>
+
+Выберите пакет под свой дистрибутив и процессор на [странице Linux 1.7.2](https://github.com/playsin333/discord-nowcast/releases/tag/v1.7.2). Команды ниже рассчитаны на x86-64. Выполняйте их из папки со скачанным файлом.
 
 | Скачать | Установка или запуск |
 | --- | --- |
@@ -58,9 +66,11 @@ Nowcast берёт сведения о воспроизведении из си�
 
 Для ARM64 доступны [.deb](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast_arm64.deb), [.rpm](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast.aarch64.rpm) и [отдельный бинарник](https://github.com/playsin333/discord-nowcast/releases/download/v1.7.2/discord-nowcast-linux-arm64). После установки пакета запустите Nowcast из меню приложений и включите трек. Чтобы увидеть значок в GNOME, включите [AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/). Если активность не появилась, выполните `discord-nowcast --diagnostics`.
 
+</details>
+
 ## Приватность
 
-Nowcast передаёт активность в локальный клиент Discord. Поиск текста песни отправляет данные трека в LRCLIB, поиск обложки — в iTunes. На сервере Nowcast обложки плеера хранятся час с последней загрузки, выбранные вручную картинки — шесть часов. Вместе с выбранной картинкой передаётся имя пользователя Discord для модерации. Пока изображение используется, срок может продлеваться. Текст своего статуса передаётся только в Discord.
+Сборка из открытого кода передаёт активность в локальный клиент Discord. Поиск текста песни отправляет данные трека в LRCLIB, поиск обложки — в iTunes. На сервере Nowcast обложки плеера хранятся час с последней загрузки, выбранные вручную картинки — шесть часов. Вместе с выбранной картинкой передаётся имя пользователя Discord для модерации. Пока изображение используется, срок может продлеваться.
 
 ## Разработка
 
@@ -80,7 +90,7 @@ go vet ./...
 LANG=C.UTF-8 dbus-run-session -- go test -race -count=1 ./...
 ```
 
-[Windows (C#)](src/) · [Linux (Go)](linux/) · [Сервер изображений и его настройка](server/vps/README_RU.md) · [Проверки CI](.github/workflows/check.yml) · [Лицензия MIT](LICENSE)
+[Windows (C#)](src/) · [Linux (Go)](linux/) · [Сервер изображений и его настройка](server/vps/README_RU.md) · [Проверки CI](.github/workflows/check.yml) · [Лицензия](LICENSE)
 
 ## Помощь и обратная связь
 
