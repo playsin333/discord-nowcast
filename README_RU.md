@@ -19,7 +19,7 @@ Nowcast показывает в Discord трек из плеера, видео �
 
 **[Скачать для Windows с сайта](https://discord-nowcast.ru/)** · **[Скачать с GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Переносная версия](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-[Nowcast 2.2](https://github.com/playsin333/discord-nowcast/releases/tag/v2.2.0) · [Выпуски на GitHub](https://github.com/playsin333/discord-nowcast/releases/latest) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](CHANGELOG_RU.md)
+[Nowcast 2.2](https://github.com/playsin333/discord-nowcast/releases/latest) · [Каталог профилей](https://discord-nowcast.ru/catalog) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](https://github.com/playsin333/discord-nowcast/releases)
 
 ## Что увидят в профиле
 
@@ -46,13 +46,13 @@ Nowcast показывает в Discord трек из плеера, видео �
 
 ## Linux
 
-Выполните `uname -m`, чтобы узнать архитектуру процессора. Скачайте файл из нужного столбца и сверьте его [SHA-256](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/SHA256SUMS.txt).
+Выполните `uname -m`, чтобы узнать архитектуру процессора. Скачайте файл из нужного столбца и сверьте его [SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt).
 
 | Система | x86-64 | ARM64 |
 |---|---|---|
-| Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast_arm64.deb) |
-| Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast.aarch64.rpm) |
-| Отдельный файл | [amd64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast-linux-arm64) |
+| Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_arm64.deb) |
+| Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.aarch64.rpm) |
+| Отдельный файл | [amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-arm64) |
 
 Откройте DEB или RPM в менеджере пакетов. Для отдельного файла разрешите запуск в его свойствах. В GNOME для значка в трее может понадобиться расширение AppIndicator.
 

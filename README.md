@@ -19,7 +19,7 @@ Nowcast shows a track, a video or your own activity in Discord. Browse the profi
 
 **[Download for Windows](https://discord-nowcast.ru/)** · **[Download from GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Portable ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-[Nowcast 2.2](https://github.com/playsin333/discord-nowcast/releases/tag/v2.2.0) · [GitHub releases](https://github.com/playsin333/discord-nowcast/releases/latest) · [Settings and diagnostics](docs/guide.md) · [Release notes](CHANGELOG.md)
+[Nowcast 2.2](https://github.com/playsin333/discord-nowcast/releases/latest) · [Profile catalogue](https://discord-nowcast.ru/catalog) · [Settings and diagnostics](docs/guide.md) · [Release notes](https://github.com/playsin333/discord-nowcast/releases)
 
 ## What appears on your profile
 
@@ -46,13 +46,13 @@ Install Nowcast 2.2 using the files under **Assets**. The automatic **Source cod
 
 ## Linux
 
-Run `uname -m` to identify your processor. Pick a file from the matching column and verify its [SHA-256](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/SHA256SUMS.txt).
+Run `uname -m` to identify your processor. Pick a file from the matching column and verify its [SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt).
 
 | System | x86-64 | ARM64 |
 |---|---|---|
-| Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast_arm64.deb) |
-| Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast.aarch64.rpm) |
-| Standalone | [amd64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.0/discord-nowcast-linux-arm64) |
+| Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_arm64.deb) |
+| Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.aarch64.rpm) |
+| Standalone | [amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-arm64) |
 
 Open the DEB or RPM in your package manager. For the standalone file, enable execution in its properties. GNOME may require the AppIndicator extension for the tray icon.
 
