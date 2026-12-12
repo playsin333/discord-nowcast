@@ -19,7 +19,15 @@ Nowcast shows a track, a video or your own activity in Discord. Browse the profi
 
 **[Download for Windows](https://discord-nowcast.ru/)** · **[Download from GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Portable ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-[Nowcast 2.2](https://github.com/playsin333/discord-nowcast/releases/latest) · [Profile catalogue](https://discord-nowcast.ru/catalog) · [Settings and diagnostics](docs/guide.md) · [Release notes](https://github.com/playsin333/discord-nowcast/releases)
+[Nowcast 2.2.2](https://github.com/playsin333/discord-nowcast/releases/latest) · [Profile catalogue](https://discord-nowcast.ru/catalog) · [Settings and diagnostics](docs/guide.md) · [Release notes](https://github.com/playsin333/discord-nowcast/releases)
+
+## Changes in 2.2.2
+
+Updates now appear inside Nowcast. If the app is in the tray, it stays there. When a newer release is confirmed, Nowcast clears its Discord activity and pauses artwork uploads. On Windows, Update keeps your existing installation or portable folder. On Linux, it opens the release with packages for your system.
+
+In Music, turn off **Track button in Discord** to hide the search or listen button for every player. The change applies to the current track.
+
+Notifications are off by default. You can turn them on in Settings. [How to update](docs/guide.md#updating-nowcast-222)
 
 ## What appears on your profile
 
@@ -40,9 +48,9 @@ Run the Discord desktop client in the same user session. In Discord, open **User
 
 1. Download [Nowcast.exe](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe) and run the installer. To use the portable build, extract the entire [ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) and open Nowcast.exe in the Nowcast folder.
 2. Open Discord desktop, play a track and choose the source in Nowcast. Check your activity on your Discord profile.
-3. Quit Nowcast from the tray before updating. Check the version and [SHA-256 checksums](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) for the same release.
+3. Quit Nowcast from the tray before a manual update. Check the version and [SHA-256 checksums](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) for the same release.
 
-Install Nowcast 2.2 using the files under **Assets**. The automatic **Source code** archives contain the older public 1.7.2 project.
+Install Nowcast 2.2.2 using the files under **Assets**. The automatic **Source code** archives contain the older public 1.7.2 project. They do not include the 2.2.2 client source.
 
 ## Linux
 

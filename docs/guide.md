@@ -4,6 +4,27 @@
 
 [Installation and requirements](../README.md)
 
+## Updating Nowcast 2.2.2
+
+Nowcast checks for a new version before sharing activity at startup and every four hours afterwards. If the service is unreachable, you can continue using the app unless a newer version has already been confirmed. In that case the update screen remains available offline after restarting. Choose Exit to update later. Nowcast clears its Discord activity, including artwork, until you update.
+
+- **Windows.** Select Update. Nowcast verifies the installer checksum, installs the new version and reopens. Portable copies need write access to their extracted folder. If a download fails, select Update to try again.
+- **Linux.** Select Update and pick the x86-64 or ARM64 package. Verify the SHA-256 digest against `SHA256SUMS.txt` from the same release. Exit Nowcast, update the DEB or RPM using your package manager or replace the standalone binary, then reopen Nowcast.
+- **Notifications.** Upgrading to 2.2.2 turns these off once. Later choices are saved. Error messages and update checks work independently.
+- **Former Windows local mode.** Your drafts are retained. Enable sharing explicitly to resume Discord activity. You can save drafts with sharing off.
+
+## Hide the track button in Discord
+
+Turn off **Track button in Discord** to hide the search or listen button across all music sources, including the YouTube fallback.
+
+- On Windows, open Activity → Music settings → Behavior (Активность → Настроить музыку → Поведение).
+- In compact mode, open Music → Music display (Музыка → Отображение музыки).
+- On Linux, open Music. This replaces the old Track links option.
+
+Nowcast saves the change immediately and updates the current song on the next Discord send. Turn it back on to restore the button. Title and artwork links, playback time and custom status buttons stay the same. The button is on by default and existing preferences are kept.
+
+> The reference below covers the public 1.7.2 source. The 2.2.2 downloads have different menus and settings. The legacy `checkUpdates` option does not apply to them.
+
 ## Troubleshooting
 
 If the player is missing under **What Windows sees**, check that Windows itself shows a media card and try another track or browser. If the track appears there, check the source filter, the one-hour hide setting and Discord activity privacy. Run Discord and Nowcast as the same ordinary user. A browser tab may be identified more accurately after you bring it to the foreground.
@@ -14,7 +35,7 @@ On Linux, open `~/.config/discord-nowcast/config.json` from the tray menu. Chang
 
 On Windows, Nowcast reads system media sessions and sends activity over Discord’s local IPC connection. Browser detection uses the window title to identify the site. On Linux, Nowcast reads MPRIS metadata, including the page or artwork URL when available. Use `names` to label an unidentified source. When a player reports position without duration, the card can show elapsed time.
 
-When Windows detects a newer release, Nowcast opens the release page. The Windows executable is unsigned. If security software blocks it, check where the file came from and include the detection name in your bug report. On Linux, the tray menu indicates when an update is available. Install the new package or replace the AppImage. On first launch from a permanent location, the Linux client sets up autostart. You can turn it off in the tray menu.
+In the legacy Windows version 1.7.2, Nowcast opens the release page when a newer release is available. The Windows executable is unsigned. If security software blocks it, check where the file came from and include the detection name in your bug report. On Linux, the tray menu indicates when an update is available. Install the new package or replace the AppImage. On first launch from a permanent location, the Linux client sets up autostart. You can turn it off in the tray menu.
 
 ## The tray icon
 
@@ -47,7 +68,7 @@ Most of these are in the settings window. All of them live in `config.json` in `
 | `buttons` | `false` removes the "Listen on …" button |
 | `hideAlbum` | `true` removes the status's third line with the album (in the window: *Hide the album*) |
 | `lyrics` | `true` puts the song's lyrics in the status (in the window: *Lyrics in the status*): the line being sung, as the third line in place of the album, or the second without a picture. The timed lyrics come from the open database [lrclib.net](https://lrclib.net); a track it does not have gets the usual status. Discord takes a status every 4 seconds at most, so a quick line is sometimes skipped |
-| `checkUpdates` | check once at launch and automatically open the GitHub release page if a newer version exists; `false` disables this |
+| `checkUpdates` | 1.7.2 only. Check once at launch and automatically open the GitHub release page if a newer version exists; `false` disables this |
 | `image` | a picture URL to show when a track has no cover. Easier: pick a picture in the settings window under *Cover art*; it comes before this link, and with *My picture on every track* it stands in for all covers and lives in the `fallback-picture` file next to config.json |
 | `own`, `ownType`, `ownTitle`, `ownLine2`, `ownMinutes` | your own status (the *Own status* window): on or off, the type (`listening`, `watching`, `playing`), line 1, line 2, how many minutes it has been going (up to 6000). The picture lives next to it, in the `own-picture` file |
 | `ownPicture`, `fallbackPicture` | Linux only: the path to your own status's picture and to the picture for tracks without a cover |
@@ -62,7 +83,7 @@ Version 1.7.0: Windows adds “Retry upload” and “Copy support ID” beside 
 
 ## Maintainer announcements
 
-Version 1.7.2 and later checks [announcement.json](../announcement.json) on `main` ten seconds after startup. To publish a desktop notification, commit a plain-text message (up to 240 characters) and a new, increasing integer ID, for example `{"id": 1, "message": "Your announcement"}`. Clear the message to withdraw it. Clients remember the last ID delivered on each device and only show the current message. GitHub may cache the feed for a few minutes. Desktop notification preferences apply. Disable the feature together with update checks using `"checkUpdates": false`.
+Version 1.7.2 checks [announcement.json](../announcement.json) on `main` ten seconds after startup. To publish a desktop notification, commit a plain-text message (up to 240 characters) and a new, increasing integer ID, for example `{"id": 1, "message": "Your announcement"}`. Clear the message to withdraw it. Clients remember the last ID delivered on each device and only show the current message. GitHub may cache the feed for a few minutes. Desktop notification preferences apply. Disable the feature together with update checks using `"checkUpdates": false`.
 
 ## Support the project
 

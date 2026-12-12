@@ -19,7 +19,15 @@ Nowcast показывает в Discord трек из плеера, видео �
 
 **[Скачать для Windows с сайта](https://discord-nowcast.ru/)** · **[Скачать с GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Переносная версия](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-[Nowcast 2.2](https://github.com/playsin333/discord-nowcast/releases/latest) · [Каталог профилей](https://discord-nowcast.ru/catalog) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](https://github.com/playsin333/discord-nowcast/releases)
+[Nowcast 2.2.2](https://github.com/playsin333/discord-nowcast/releases/latest) · [Каталог профилей](https://discord-nowcast.ru/catalog) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](https://github.com/playsin333/discord-nowcast/releases)
+
+## Что изменилось в 2.2.2
+
+Обновления теперь появляются в самом окне Nowcast. Пока вы играете, программа остаётся в трее. Если вышла новая версия, Nowcast снимает активность в Discord и приостанавливает отправку обложек. В Windows кнопка «Обновить» сохраняет способ установки, включая переносную папку. В Linux она открывает выпуск с пакетами для вашей системы.
+
+В разделе «Музыка» можно спрятать кнопку поиска или прослушивания для всех источников. Выключите «Кнопка трека в Discord». Изменение действует и для текущей песни.
+
+Уведомления выключены по умолчанию. Включить их можно в настройках. [Как проходит обновление](docs/guide_RU.md#обновление-nowcast-222)
 
 ## Что увидят в профиле
 
@@ -40,9 +48,9 @@ Nowcast показывает в Discord трек из плеера, видео �
 
 1. Скачайте [Nowcast.exe](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe) и запустите установщик. Для переносной версии распакуйте [ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) целиком и откройте Nowcast.exe из папки Nowcast.
 2. Запустите настольный Discord, включите музыку и выберите источник в Nowcast. Проверьте активность в своём профиле Discord.
-3. Перед обновлением полностью закройте Nowcast через меню в трее. Проверьте версию и [контрольные суммы SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) из того же выпуска.
+3. Перед ручным обновлением полностью закройте Nowcast через меню в трее. Проверьте версию и [контрольные суммы SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) из того же выпуска.
 
-Для установки Nowcast 2.2 выберите готовые файлы в **Assets**. В автоматических архивах **Source code** лежит открытый проект версии 1.7.2.
+Для установки Nowcast 2.2.2 выберите готовые файлы в **Assets**. В автоматических архивах **Source code** лежит открытый проект версии 1.7.2. Исходники клиента 2.2.2 в эти архивы не входят.
 
 ## Linux
 
