@@ -19,15 +19,15 @@ Nowcast shows a track, a video or your own activity in Discord. Browse the profi
 
 **[Download for Windows](https://discord-nowcast.ru/)** · **[Download from GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Portable ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-[Nowcast 2.2.2](https://github.com/playsin333/discord-nowcast/releases/latest) · [Profile catalogue](https://discord-nowcast.ru/catalog) · [Settings and diagnostics](docs/guide.md) · [Release notes](https://github.com/playsin333/discord-nowcast/releases)
+[Nowcast 2.2.3](https://github.com/playsin333/discord-nowcast/releases/latest) · [Profile catalogue](https://discord-nowcast.ru/catalog) · [Settings and diagnostics](docs/guide.md) · [Release notes](https://github.com/playsin333/discord-nowcast/releases)
 
-## Changes in 2.2.2
+## Changes in 2.2.3
 
-Updates now appear inside Nowcast. If the app is in the tray, it stays there. When a newer release is confirmed, Nowcast clears its Discord activity and pauses artwork uploads. On Windows, Update keeps your existing installation or portable folder. On Linux, it opens the release with packages for your system.
+When you skip a song, Nowcast can keep the previously approved track visible while the next one is checked. It sends the current activity again when Discord reconnects.
 
-In Music, turn off **Track button in Discord** to hide the search or listen button for every player. The change applies to the current track.
+Sign in to Nowcast to share activity, create a custom status, upload artwork or open the catalogue. Guests can preview music locally and change basic settings. On Windows, submit a draft or a saved status directly to the catalogue. Submitting the same work again uses the existing slot.
 
-Notifications are off by default. You can turn them on in Settings. [How to update](docs/guide.md#updating-nowcast-222)
+Notifications are off by default. You can turn them on in Settings. [How to update](docs/guide.md#updating-nowcast-223)
 
 ## What appears on your profile
 
@@ -47,10 +47,10 @@ Run the Discord desktop client in the same user session. In Discord, open **User
 ## Windows
 
 1. Download [Nowcast.exe](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe) and run the installer. To use the portable build, extract the entire [ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) and open Nowcast.exe in the Nowcast folder.
-2. Open Discord desktop, play a track and choose the source in Nowcast. Check your activity on your Discord profile.
+2. Open the Discord desktop app. Sign in to Nowcast through your browser. Play a song, check the preview and enable sharing in Nowcast.
 3. Quit Nowcast from the tray before a manual update. Check the version and [SHA-256 checksums](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) for the same release.
 
-Install Nowcast 2.2.2 using the files under **Assets**. The automatic **Source code** archives contain the older public 1.7.2 project. They do not include the 2.2.2 client source.
+Install Nowcast 2.2.3 using the files under **Assets**. The automatic **Source code** archives contain the older public 1.7.2 project. They do not include the 2.2.3 client source.
 
 ## Linux
 
@@ -68,7 +68,7 @@ Nowcast 2.2 for Linux includes a graphical window, a catalogue, three local prof
 
 ## Privacy
 
-In version 2.2 on Windows and Linux, Discord sharing is off until you enable it. Sharing sends activity text, app, artwork and links to the server. Moderators can see them for up to six hours. An installation ID is used for bans. Drafts stay on your computer.
+On Windows and Linux, signing in and enabling sharing are separate steps. When sharing is enabled, Nowcast sends activity text, the app name, artwork and links to the server. Moderators can see the record for up to six hours after its last update. The service uses your account and installation ID for moderation. Drafts stay on your computer.
 
 The open-source client sends activity to the local Discord client. Optional lyrics and cover lookups send track details to LRCLIB and iTunes respectively. Player artwork uploaded to the Nowcast image service expires one hour after its last upload. Manually selected pictures expire after six hours and include your Discord username for moderation. Images can be renewed while in use.
 
