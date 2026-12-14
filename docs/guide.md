@@ -4,7 +4,7 @@
 
 [Installation and requirements](../README.md)
 
-## Updating Nowcast 2.2.3
+## Updating Nowcast 2.2.4
 
 Nowcast checks for a new version before sharing activity at startup and every four hours afterwards. If the service is unreachable, you can continue using the app unless a newer version has already been confirmed. In that case the update screen remains available offline after restarting. Choose Exit to update later. Nowcast clears its Discord activity, including artwork, until you update.
 
@@ -13,14 +13,16 @@ Nowcast checks for a new version before sharing activity at startup and every fo
 - **Notifications.** Choose whether to receive notifications in Settings. Your selection from 2.2.2 is retained. Version checks and error messages work independently.
 - **Former Windows local mode.** Your drafts are retained. Enable sharing explicitly to resume Discord activity. You can save drafts with sharing off.
 
-## Sharing music and using the catalogue in 2.2.3
+## Sharing music and using the catalogue in 2.2.4
 
 1. Start Discord desktop and Nowcast in the same user session. Sign in to Nowcast in your browser. Guests can preview music locally and use basic settings.
 2. Play a track. On Windows, check that system media controls show the title. Linux needs a player that supports MPRIS on the same D-Bus session. A manually selected status can take priority over music.
 3. Check the preview, read the moderation notice and enable sharing. When skipping songs on the same connection, Nowcast can retain the previous approved track for up to seven seconds. Signing out or disabling sharing ends that wait.
 4. If the Nowcast server takes too long to respond, the check retries automatically. A Discord connection warning refers to your desktop client. Once reconnected, Nowcast sends the current activity again.
 
-Sign in to the [catalogue](https://discord-nowcast.ru/catalog). On Windows, create a set from a draft or choose the catalogue action on a saved status. Submit the work once and track its review under your publications. Pending and published submissions share five slots per account. An identical submission returns its existing record. Different works with the same avatar remain separate.
+Sign in to the [catalogue](https://discord-nowcast.ru/catalog). On the site or in Nowcast for Windows, create a set, choose a profile, a status or both and select Publish. A saved status can also be added from its catalogue action. Your work appears immediately in the catalogue and in your publications. Each account has five slots. Retrying an identical submission returns its existing entry. Use the report action on a card to flag a violation.
+
+The catalogue uses thumbnails to load cards faster. If a set has no avatar of its own, its card can show the author’s public photo. This photo is not included in the download. Editing the text of your public profile status keeps its artwork unless you remove or replace it.
 
 
 ## Hide the track button in Discord
@@ -33,7 +35,7 @@ Turn off **Track button in Discord** to hide the search or listen button across 
 
 Nowcast saves the change immediately and updates the current song on the next Discord send. Turn it back on to restore the button. Title and artwork links, playback time and custom status buttons stay the same. The button is on by default and existing preferences are kept.
 
-> The reference below covers the public 1.7.2 source. The 2.2.3 downloads have different menus and settings. The legacy `checkUpdates` option does not apply to them.
+> The reference below covers the public 1.7.2 source. The 2.2.4 downloads have different menus and settings. The legacy `checkUpdates` option does not apply to them.
 
 ## Troubleshooting
 
