@@ -19,15 +19,17 @@ Nowcast shows a track, a video or your own activity in Discord. Browse the profi
 
 **[Download for Windows](https://discord-nowcast.ru/)** · **[Download from GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Portable ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-[Nowcast 2.2.4](https://github.com/playsin333/discord-nowcast/releases/latest) · [Profile catalogue](https://discord-nowcast.ru/catalog) · [Settings and diagnostics](docs/guide.md) · [Release notes](https://github.com/playsin333/discord-nowcast/releases)
+[Nowcast 2.2.5](https://github.com/playsin333/discord-nowcast/releases/latest) · [Profile catalogue](https://discord-nowcast.ru/catalog) · [Settings and diagnostics](docs/guide.md) · [Release notes](https://github.com/playsin333/discord-nowcast/releases)
 
-## Changes in 2.2.4
+## Changes in 2.2.5
 
-When you skip a song in the same player, Nowcast sends the new track without a fixed delay. If the artwork stays the same, Nowcast reuses its permission. Discord rate limits still apply when skipping rapidly. Nowcast sends the current activity again when Discord reconnects.
+If the connection drops while Nowcast renews your session, the app can recover the lost response. Windows allows up to 30 seconds to check your saved session and tries to reconnect when the network returns or your computer wakes from sleep.
+
+On Windows, open connection diagnostics in Settings and run the connection check. On Linux, select **Network**. Both panels let you reconnect and copy a diagnostic report for support.
 
 Sign in to share activity, upload images or open the catalogue. Guests can preview music locally and change basic settings. Profiles, statuses and bundles appear in the catalogue immediately. Each account can have five published items. Retrying the same submission does not use another slot.
 
-Notifications are off by default. You can turn them on in Settings. [How to update](docs/guide.md#updating-nowcast-224)
+Notifications are off by default. You can turn them on in Settings. [How to update](docs/guide.md#updating-nowcast-225)
 
 ## What appears on your profile
 
@@ -50,7 +52,7 @@ Run the Discord desktop client in the same user session. In Discord, open **User
 2. Open the Discord desktop app. Sign in to Nowcast through your browser. Play a song, check the preview and enable sharing in Nowcast.
 3. Quit Nowcast from the tray before a manual update. Check the version and [SHA-256 checksums](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) for the same release.
 
-Install Nowcast 2.2.4 using the files under **Assets**. The automatic **Source code** archives contain the older public 1.7.2 project. They do not include the 2.2.4 client source.
+Install Nowcast 2.2.5 using the files under **Assets**. The automatic **Source code** archives contain the older public 1.7.2 project. They do not include the 2.2.5 client source.
 
 ## Linux
 

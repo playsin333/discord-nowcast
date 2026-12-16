@@ -4,7 +4,7 @@
 
 [Installation and requirements](../README.md)
 
-## Updating Nowcast 2.2.4
+## Updating Nowcast 2.2.5
 
 Nowcast checks for a new version before sharing activity at startup and every four hours afterwards. If the service is unreachable, you can continue using the app unless a newer version has already been confirmed. In that case the update screen remains available offline after restarting. Choose Exit to update later. Nowcast clears its Discord activity, including artwork, until you update.
 
@@ -13,7 +13,15 @@ Nowcast checks for a new version before sharing activity at startup and every fo
 - **Notifications.** Choose whether to receive notifications in Settings. Your selection from 2.2.2 is retained. Version checks and error messages work independently.
 - **Former Windows local mode.** Your drafts are retained. Enable sharing explicitly to resume Discord activity. You can save drafts with sharing off.
 
-## Sharing music and using the catalogue in 2.2.4
+## If Nowcast cannot connect
+
+1. Open connection diagnostics in Settings on Windows or select **Network** on Linux. Run the connection check. If the server asks you to wait, let the countdown finish before reconnecting.
+2. If you need to sign in again, start from the app. Finish in the most recent browser tab on the same computer within 10 minutes. Start again if that tab has expired.
+3. If the error persists, copy the diagnostic report, note when it happened and include the error code when you contact support. Keep passwords, verification codes, sign-in links and session files private.
+
+On Windows, a saved name and picture may appear while Nowcast reconnects. Access still requires confirmation from the server. Resetting the local session keeps your settings and collection. You will need to sign in again. To revoke the session on the server, sign out while connected.
+
+## Sharing music and using the catalogue in 2.2.5
 
 1. Start Discord desktop and Nowcast in the same user session. Sign in to Nowcast in your browser. Guests can preview music locally and use basic settings.
 2. Play a track. On Windows, check that system media controls show the title. Linux needs a player that supports MPRIS on the same D-Bus session. A manually selected status can take priority over music.
@@ -35,7 +43,7 @@ Turn off **Track button in Discord** to hide the search or listen button across 
 
 Nowcast saves the change immediately and updates the current song on the next Discord send. Turn it back on to restore the button. Title and artwork links, playback time and custom status buttons stay the same. The button is on by default and existing preferences are kept.
 
-> The reference below covers the public 1.7.2 source. The 2.2.4 downloads have different menus and settings. The legacy `checkUpdates` option does not apply to them.
+> The reference below covers the public 1.7.2 source. The 2.2.5 downloads have different menus and settings. The legacy `checkUpdates` option does not apply to them.
 
 ## Troubleshooting
 
