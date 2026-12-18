@@ -56,10 +56,13 @@ Nowcast показывает в Discord трек из плеера, видео �
 
 ## Linux
 
-Выполните `uname -m`, чтобы узнать архитектуру процессора. Скачайте файл из нужного столбца и сверьте его [SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt).
+**[Установка на Arch Linux](#arch-linux)** · [Консольные команды](#консольные-команды)
+
+Выполните `uname -m`, чтобы узнать архитектуру процессора. Для DEB, RPM и отдельных файлов сверьте [SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt). Для PKGBUILD проверка приведена ниже.
 
 | Система | x86-64 | ARM64 |
 |---|---|---|
+| Arch Linux / Arch Linux ARM | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) |
 | Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_arm64.deb) |
 | Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.aarch64.rpm) |
 | Отдельный файл | [amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-arm64) |
@@ -67,6 +70,50 @@ Nowcast показывает в Discord трек из плеера, видео �
 Откройте DEB или RPM в менеджере пакетов. Для отдельного файла разрешите запуск в его свойствах. В GNOME для значка в трее может понадобиться расширение AppIndicator.
 
 В Nowcast 2.2 для Linux предусмотрены графическое окно, каталог, три локальных профиля и три статуса. Для окна нужен Python 3 с Tk. Музыка определяется через MPRIS, а Discord подключается через локальный RPC. В Vesktop включите arRPC.
+
+### Arch Linux
+
+Один [PKGBUILD для Nowcast 2.2.5](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) подходит для `x86_64` и `aarch64`. Он скачивает официальный DEB для вашей архитектуры, проверяет SHA-256 и собирает пакет `discord-nowcast-bin` для pacman. В архиве **Source code** лежит версия 1.7.2.
+
+Если старая версия запущена, закройте её через меню в трее. Откройте терминал от обычного пользователя и скачайте PKGBUILD в отдельную папку.
+
+```sh
+sudo pacman -S --needed base-devel
+mkdir -p ~/nowcast-2.2.5
+cd ~/nowcast-2.2.5
+curl -fL -o PKGBUILD https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD
+echo 'c965273ca1d0d39a1a3215dff2d525fa5439988b3b018e8b2ff3d500f60b8741  PKGBUILD' | sha256sum -c -
+```
+
+Продолжайте, только если проверка прошла успешно. Просмотрите файл командой `less PKGBUILD` (выход по `q`). Запустите `makepkg` без `sudo` в той же папке. Ключ `-s` устанавливает недостающие зависимости (`ca-certificates`, `dbus`, `python`, `tk`, `xdg-utils`), а `-i` устанавливает собранный пакет.
+
+```sh
+makepkg -si
+discord-nowcast --version
+discord-nowcast
+```
+
+Откройте настольный Discord. В Nowcast нажмите **Войти** и завершите вход в браузере. Включите трек в плеере с поддержкой MPRIS. Когда трек появится в окне Nowcast, нажмите **Включить показ** и ознакомьтесь с условиями.
+
+После установки русскую справку можно открыть командой `less /usr/share/doc/discord-nowcast-bin/README.ru.txt`. Если окно не открывается, проверьте Tk командой `python3 -m tkinter`. Должно появиться тестовое окно.
+
+### Консольные команды
+
+Команды для Nowcast 2.2.5 в Linux. Если вы скачали отдельный файл, замените `discord-nowcast` на `./discord-nowcast-linux-amd64` или `./discord-nowcast-linux-arm64` в папке загрузки.
+
+| Команда | Действие |
+|---|---|
+| `discord-nowcast` | Открыть окно Nowcast. |
+| `discord-nowcast --help` | Вывести справку в терминале. |
+| `discord-nowcast --version` | Показать установленную версию. |
+| `discord-nowcast --diagnostics` | Проверить, видит ли Nowcast плееры MPRIS и сокеты Discord. |
+| `discord-nowcast --support-id` | Показать идентификатор установки для поддержки. |
+| `discord-nowcast --background` | Запустить в трее без открытия окна. |
+| `discord-nowcast --no-tray` | Запустить без окна и трея. Сначала войдите и включите показ через окно. Для остановки нажмите Ctrl+C. |
+| `discord-nowcast --share-activity` | Запустить клиент после входа и дать согласие на показ активности и [модерацию](#приватность). |
+| `discord-nowcast --stop-sharing` | Выключить показ и прекратить новые отправки на модерацию. |
+
+Настройки по умолчанию хранятся в `~/.config/discord-nowcast/config.json`. Для проверки соединения с сервисом нажмите **Связь** в окне Nowcast.
 
 ## Приватность
 

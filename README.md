@@ -56,10 +56,13 @@ Install Nowcast 2.2.5 using the files under **Assets**. The automatic **Source c
 
 ## Linux
 
-Run `uname -m` to identify your processor. Pick a file from the matching column and verify its [SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt).
+**[Install on Arch Linux](#arch-linux)** · [Command-line options](#command-line-options)
+
+Run `uname -m` to identify your processor. For DEB, RPM and standalone downloads, verify the [SHA-256 checksums](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt). The PKGBUILD checksum is in the commands below.
 
 | System | x86-64 | ARM64 |
 |---|---|---|
+| Arch Linux / Arch Linux ARM | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) |
 | Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_arm64.deb) |
 | Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.aarch64.rpm) |
 | Standalone | [amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-arm64) |
@@ -67,6 +70,50 @@ Run `uname -m` to identify your processor. Pick a file from the matching column 
 Open the DEB or RPM in your package manager. For the standalone file, enable execution in its properties. GNOME may require the AppIndicator extension for the tray icon.
 
 Nowcast 2.2 for Linux includes a graphical window, a catalogue, three local profiles and three status slots. The window needs Python 3 with Tk. Music detection uses MPRIS and Discord connects via local RPC. Enable arRPC in Vesktop.
+
+### Arch Linux
+
+The same [Nowcast 2.2.5 PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) works on `x86_64` and `aarch64`. It downloads the official DEB for your architecture, checks its SHA-256 digest and builds the `discord-nowcast-bin` package for pacman. The **Source code** archive contains version 1.7.2.
+
+Quit any older version from the tray. Open a terminal as a regular user and download the PKGBUILD into a separate directory.
+
+```sh
+sudo pacman -S --needed base-devel
+mkdir -p ~/nowcast-2.2.5
+cd ~/nowcast-2.2.5
+curl -fL -o PKGBUILD https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD
+echo 'c965273ca1d0d39a1a3215dff2d525fa5439988b3b018e8b2ff3d500f60b8741  PKGBUILD' | sha256sum -c -
+```
+
+Continue only if the checksum matches. Review the file with `less PKGBUILD` (press `q` to quit). Run `makepkg` without `sudo` in the same directory. The `-s` flag installs missing dependencies (`ca-certificates`, `dbus`, `python`, `tk`, `xdg-utils`) and `-i` installs the resulting package.
+
+```sh
+makepkg -si
+discord-nowcast --version
+discord-nowcast
+```
+
+Open the Discord desktop client. In Nowcast, select **Sign in** and finish signing in through your browser. Play a track in an MPRIS player. Once the track appears in Nowcast, select **Enable sharing** and review the terms.
+
+The package includes a Russian guide at `/usr/share/doc/discord-nowcast-bin/README.ru.txt`. If the window fails to open, run `python3 -m tkinter` to check Tk. You should see a test window.
+
+### Command-line options
+
+These commands apply to Nowcast 2.2.5 on Linux. For a standalone download, run them from the download directory and replace `discord-nowcast` with `./discord-nowcast-linux-amd64` or `./discord-nowcast-linux-arm64`.
+
+| Command | Action |
+|---|---|
+| `discord-nowcast` | Open the Nowcast window. |
+| `discord-nowcast --help` | Print help in the terminal. |
+| `discord-nowcast --version` | Print the installed version. |
+| `discord-nowcast --diagnostics` | Check whether Nowcast detects MPRIS players and Discord sockets. |
+| `discord-nowcast --support-id` | Print the installation ID for support. |
+| `discord-nowcast --background` | Start in the tray without opening the window. |
+| `discord-nowcast --no-tray` | Run without a window or tray icon. Sign in and enable sharing in the window first. Press Ctrl+C to stop. |
+| `discord-nowcast --share-activity` | After signing in, launch the client and consent to activity sharing and [moderation](#privacy). |
+| `discord-nowcast --stop-sharing` | Disable sharing and stop new moderation submissions. |
+
+The default settings file is `~/.config/discord-nowcast/config.json`. Select **Network** in the Nowcast window to check the connection to the service.
 
 ## Privacy
 
