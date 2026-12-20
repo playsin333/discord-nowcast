@@ -19,17 +19,14 @@ Nowcast показывает в Discord трек из плеера, видео �
 
 **[Скачать для Windows с сайта](https://discord-nowcast.ru/)** · **[Скачать с GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Переносная версия](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-[Nowcast 2.2.5](https://github.com/playsin333/discord-nowcast/releases/latest) · [Каталог профилей](https://discord-nowcast.ru/catalog) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](https://github.com/playsin333/discord-nowcast/releases)
+[Nowcast 2.2.6](https://github.com/playsin333/discord-nowcast/releases/latest) · [Каталог профилей](https://discord-nowcast.ru/catalog) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](https://github.com/playsin333/discord-nowcast/releases)
 
-## Что изменилось в 2.2.5
+## Что изменилось в 2.2.6
 
-Если интернет пропал, пока Nowcast продлевал вход, приложение может повторно получить ответ сервера. В Windows проверка сохранённого входа занимает до 30 секунд. После выхода из сна или восстановления сети Nowcast пробует подключиться снова.
-
-В Windows откройте «Настройки» → «Диагностика подключения» → «Проверить связь». В Linux выберите «Связь». Там можно повторить подключение и скопировать отчёт для поддержки.
-
-Для показа активности, загрузки изображений и доступа к каталогу войдите в Nowcast. Гостям доступны локальный предпросмотр музыки и базовые настройки. Профили, статусы и наборы появляются в каталоге сразу. На аккаунт доступно пять публикаций. Повторный клик не создаёт копию.
-
-Уведомления выключены по умолчанию. Включить их можно в настройках. [Как проходит обновление](docs/guide_RU.md#обновление-nowcast-225)
+- Если основной адрес недоступен, откройте [Nowcast на .online](https://app.discord-nowcast.online/install) и выберите **Только .online** в приложении. Один аккаунт работает с обоими адресами. В браузере на новом сайте потребуется войти отдельно.
+- В режиме **Авто** приложение проверяет доступность серверов. Можно зафиксировать один домен до входа и в настройках.
+- В каталоге на Windows и на сайте можно повторно загрузить пропавшую картинку. Остальные части карточки остаются видны. Статусы тоже показывают описание.
+- Если в наборе отсутствует аватар, баннер или описание, соответствующее поле вашего профиля сохраняется. Картинка автора для предпросмотра в профиль не переносится.
 
 ## Что увидят в профиле
 
@@ -52,7 +49,7 @@ Nowcast показывает в Discord трек из плеера, видео �
 2. Откройте настольный Discord. В Nowcast нажмите «Войти» и завершите вход в браузере. Включите музыку, проверьте трек в предпросмотре и нажмите «Включить показ».
 3. Перед ручным обновлением полностью закройте Nowcast через меню в трее. Проверьте версию и [контрольные суммы SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) из того же выпуска.
 
-Для установки Nowcast 2.2.5 выберите готовые файлы в **Assets**. В автоматических архивах **Source code** лежит открытый проект версии 1.7.2. Исходники клиента 2.2.5 в эти архивы не входят.
+Для установки Nowcast 2.2.6 выберите готовые файлы в **Assets**. В автоматических архивах **Source code** лежит открытый проект версии 1.7.2. Исходники клиента 2.2.6 в эти архивы не входят.
 
 ## Linux
 
@@ -62,7 +59,7 @@ Nowcast показывает в Discord трек из плеера, видео �
 
 | Система | x86-64 | ARM64 |
 |---|---|---|
-| Arch Linux / Arch Linux ARM | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) |
+| Arch Linux / Arch Linux ARM | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD) | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD) |
 | Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_arm64.deb) |
 | Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.aarch64.rpm) |
 | Отдельный файл | [amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-arm64) |
@@ -73,15 +70,15 @@ Nowcast показывает в Discord трек из плеера, видео �
 
 ### Arch Linux
 
-Один [PKGBUILD для Nowcast 2.2.5](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) подходит для `x86_64` и `aarch64`. Он скачивает официальный DEB для вашей архитектуры, проверяет SHA-256 и собирает пакет `discord-nowcast-bin` для pacman. В архиве **Source code** лежит версия 1.7.2.
+Один [PKGBUILD для Nowcast 2.2.6](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD) подходит для `x86_64` и `aarch64`. Он скачивает официальный DEB для вашей архитектуры, проверяет SHA-256 и собирает пакет `discord-nowcast-bin` для pacman. В архиве **Source code** лежит версия 1.7.2.
 
 Если старая версия запущена, закройте её через меню в трее. Откройте терминал от обычного пользователя и скачайте PKGBUILD в отдельную папку.
 
 ```sh
 sudo pacman -S --needed base-devel
-mkdir -p ~/nowcast-2.2.5
-cd ~/nowcast-2.2.5
-curl -fL -o PKGBUILD https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD
+mkdir -p ~/nowcast-2.2.6
+cd ~/nowcast-2.2.6
+curl -fL -o PKGBUILD https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD
 echo 'c965273ca1d0d39a1a3215dff2d525fa5439988b3b018e8b2ff3d500f60b8741  PKGBUILD' | sha256sum -c -
 ```
 
@@ -99,13 +96,14 @@ discord-nowcast
 
 ### Консольные команды
 
-Команды для Nowcast 2.2.5 в Linux. Если вы скачали отдельный файл, замените `discord-nowcast` на `./discord-nowcast-linux-amd64` или `./discord-nowcast-linux-arm64` в папке загрузки.
+Команды для Nowcast 2.2.6 в Linux. Если вы скачали отдельный файл, замените `discord-nowcast` на `./discord-nowcast-linux-amd64` или `./discord-nowcast-linux-arm64` в папке загрузки.
 
 | Команда | Действие |
 |---|---|
 | `discord-nowcast` | Открыть окно Nowcast. |
 | `discord-nowcast --help` | Вывести справку в терминале. |
 | `discord-nowcast --version` | Показать установленную версию. |
+| `discord-nowcast --route=online` | Подключаться к Nowcast через .online. Доступны также `--route=auto` и `--route=ru`. |
 | `discord-nowcast --diagnostics` | Проверить, видит ли Nowcast плееры MPRIS и сокеты Discord. |
 | `discord-nowcast --support-id` | Показать идентификатор установки для поддержки. |
 | `discord-nowcast --background` | Запустить в трее без открытия окна. |
@@ -118,6 +116,8 @@ discord-nowcast
 ## Приватность
 
 На Windows и Linux вход и разрешение на показ действуют отдельно. В модерации своего статуса видны текст, указанное название, обложка и ссылки. Для музыки передаётся только загруженная картинка. Названия песен, исполнители и подробности автоматической активности игр и приложений в эту форму не передаются. Одна картинка у одного пользователя хранится в модерации до шести часов независимо от числа треков. Для блокировок используются аккаунт и идентификатор установки. Черновики остаются на устройстве.
+
+При новом согласии на показ в Windows владелец сервиса может до 30 дней проверить материал, за который запретили показ. Это выбранный статус с текстом, настройкой таймера, ссылками и картинкой или отдельно загруженная музыкальная обложка. Для прежних согласий сохраняется исходный предел в шесть часов. Статус публичного профиля, снятый модератором, доступен владельцу до 30 дней с момента снятия.
 
 Сборка из открытого кода передаёт активность в локальный клиент Discord. Поиск текста песни отправляет данные трека в LRCLIB, поиск обложки — в iTunes. На сервере Nowcast обложки плеера хранятся час с последней загрузки, выбранные вручную картинки — шесть часов. Вместе с выбранной картинкой передаётся имя пользователя Discord для модерации. Пока изображение используется, срок может продлеваться.
 

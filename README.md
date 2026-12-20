@@ -19,17 +19,14 @@ Nowcast shows a track, a video or your own activity in Discord. Browse the profi
 
 **[Download for Windows](https://discord-nowcast.ru/)** · **[Download from GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Portable ZIP](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-[Nowcast 2.2.5](https://github.com/playsin333/discord-nowcast/releases/latest) · [Profile catalogue](https://discord-nowcast.ru/catalog) · [Settings and diagnostics](docs/guide.md) · [Release notes](https://github.com/playsin333/discord-nowcast/releases)
+[Nowcast 2.2.6](https://github.com/playsin333/discord-nowcast/releases/latest) · [Profile catalogue](https://discord-nowcast.ru/catalog) · [Settings and diagnostics](docs/guide.md) · [Release notes](https://github.com/playsin333/discord-nowcast/releases)
 
-## Changes in 2.2.5
+## Changes in 2.2.6
 
-If the connection drops while Nowcast renews your session, the app can recover the lost response. Windows allows up to 30 seconds to check your saved session and tries to reconnect when the network returns or your computer wakes from sleep.
-
-On Windows, open connection diagnostics in Settings and run the connection check. On Linux, select **Network**. Both panels let you reconnect and copy a diagnostic report for support.
-
-Sign in to share activity, upload images or open the catalogue. Guests can preview music locally and change basic settings. Profiles, statuses and bundles appear in the catalogue immediately. Each account can have five published items. Retrying the same submission does not use another slot.
-
-Notifications are off by default. You can turn them on in Settings. [How to update](docs/guide.md#updating-nowcast-225)
+- If the main address is unreachable, use [Nowcast on .online](https://app.discord-nowcast.online/install) and choose the .online route in the app. Your account works on both domains. The browser asks you to sign in separately on each site.
+- Automatic mode checks which servers are reachable. Choose a fixed domain at sign-in or in settings.
+- On Windows and the website, retry a missing picture without losing the rest of the card. Status cards also show their descriptions.
+- Applying a set preserves your avatar, banner and bio for any fields the set leaves empty. A preview of the author's avatar stays in the catalogue.
 
 ## What appears on your profile
 
@@ -52,7 +49,7 @@ Run the Discord desktop client in the same user session. In Discord, open **User
 2. Open the Discord desktop app. Sign in to Nowcast through your browser. Play a song, check the preview and enable sharing in Nowcast.
 3. Quit Nowcast from the tray before a manual update. Check the version and [SHA-256 checksums](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) for the same release.
 
-Install Nowcast 2.2.5 using the files under **Assets**. The automatic **Source code** archives contain the older public 1.7.2 project. They do not include the 2.2.5 client source.
+Install Nowcast 2.2.6 using the files under **Assets**. The automatic **Source code** archives contain the older public 1.7.2 project. They do not include the 2.2.6 client source.
 
 ## Linux
 
@@ -62,7 +59,7 @@ Run `uname -m` to identify your processor. For DEB, RPM and standalone downloads
 
 | System | x86-64 | ARM64 |
 |---|---|---|
-| Arch Linux / Arch Linux ARM | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) |
+| Arch Linux / Arch Linux ARM | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD) | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD) |
 | Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_arm64.deb) |
 | Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.aarch64.rpm) |
 | Standalone | [amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-arm64) |
@@ -73,15 +70,15 @@ Nowcast 2.2 for Linux includes a graphical window, a catalogue, three local prof
 
 ### Arch Linux
 
-The same [Nowcast 2.2.5 PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD) works on `x86_64` and `aarch64`. It downloads the official DEB for your architecture, checks its SHA-256 digest and builds the `discord-nowcast-bin` package for pacman. The **Source code** archive contains version 1.7.2.
+The same [Nowcast 2.2.6 PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD) works on `x86_64` and `aarch64`. It downloads the official DEB for your architecture, checks its SHA-256 digest and builds the `discord-nowcast-bin` package for pacman. The **Source code** archive contains version 1.7.2.
 
 Quit any older version from the tray. Open a terminal as a regular user and download the PKGBUILD into a separate directory.
 
 ```sh
 sudo pacman -S --needed base-devel
-mkdir -p ~/nowcast-2.2.5
-cd ~/nowcast-2.2.5
-curl -fL -o PKGBUILD https://github.com/playsin333/discord-nowcast/releases/download/v2.2.5/PKGBUILD
+mkdir -p ~/nowcast-2.2.6
+cd ~/nowcast-2.2.6
+curl -fL -o PKGBUILD https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD
 echo 'c965273ca1d0d39a1a3215dff2d525fa5439988b3b018e8b2ff3d500f60b8741  PKGBUILD' | sha256sum -c -
 ```
 
@@ -99,13 +96,14 @@ The package includes a Russian guide at `/usr/share/doc/discord-nowcast-bin/READ
 
 ### Command-line options
 
-These commands apply to Nowcast 2.2.5 on Linux. For a standalone download, run them from the download directory and replace `discord-nowcast` with `./discord-nowcast-linux-amd64` or `./discord-nowcast-linux-arm64`.
+These commands apply to Nowcast 2.2.6 on Linux. For a standalone download, run them from the download directory and replace `discord-nowcast` with `./discord-nowcast-linux-amd64` or `./discord-nowcast-linux-arm64`.
 
 | Command | Action |
 |---|---|
 | `discord-nowcast` | Open the Nowcast window. |
 | `discord-nowcast --help` | Print help in the terminal. |
 | `discord-nowcast --version` | Print the installed version. |
+| `discord-nowcast --route=online` | Use Nowcast via .online. Also accepts `--route=auto` and `--route=ru`. |
 | `discord-nowcast --diagnostics` | Check whether Nowcast detects MPRIS players and Discord sockets. |
 | `discord-nowcast --support-id` | Print the installation ID for support. |
 | `discord-nowcast --background` | Start in the tray without opening the window. |
@@ -118,6 +116,8 @@ The default settings file is `~/.config/discord-nowcast/config.json`. Select **N
 ## Privacy
 
 On Windows and Linux, signing in and enabling sharing are separate steps. Moderators can see custom status text, the chosen app name, artwork and links. For music, moderators receive uploaded artwork only. Song titles, artists and automatic game and app details stay out of moderation requests. A single artwork entry per user lasts up to six hours across tracks. The service uses your account and installation ID for moderation. Drafts stay on your device.
+
+When you opt into sharing under the new Windows notice, the service owner can review the item that led to a restriction for up to 30 days. This is the selected status with its artwork, text, saved timer settings and links, or the uploaded music artwork alone. Existing sharing permissions retain the original six-hour limit. Public profile statuses removed by a moderator are available to the owner for up to 30 days after removal.
 
 The open-source client sends activity to the local Discord client. Optional lyrics and cover lookups send track details to LRCLIB and iTunes respectively. Player artwork uploaded to the Nowcast image service expires one hour after its last upload. Manually selected pictures expire after six hours and include your Discord username for moderation. Images can be renewed while in use.
 
