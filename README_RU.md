@@ -17,16 +17,17 @@
 
 Nowcast показывает в Discord трек из плеера, видео или ваш статус. В каталоге можно выбрать готовое оформление, сохранить баннер и аватар, изменить подпись и посмотреть результат перед показом.
 
-**[Скачать для Windows с сайта](https://discord-nowcast.ru/)** · **[Скачать с GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Переносная версия](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
+**[Скачать для Windows с сайта](https://app.discord-nowcast.online/)** · **[Скачать с GitHub](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast.exe)** · [Переносная версия](https://github.com/playsin333/discord-nowcast/releases/latest/download/Nowcast-Windows.zip) · [Linux](#linux)
 
-[Nowcast 2.2.6](https://github.com/playsin333/discord-nowcast/releases/latest) · [Каталог профилей](https://discord-nowcast.ru/catalog) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](https://github.com/playsin333/discord-nowcast/releases)
+[Nowcast 2.2.7](https://github.com/playsin333/discord-nowcast/releases/latest) · [Каталог профилей](https://app.discord-nowcast.online/catalog) · [Настройки и диагностика](docs/guide_RU.md) · [История версий](https://github.com/playsin333/discord-nowcast/releases)
 
-## Что изменилось в 2.2.6
+## Что изменилось в 2.2.7
 
-- Если основной адрес недоступен, откройте [Nowcast на .online](https://app.discord-nowcast.online/install) и выберите **Только .online** в приложении. Один аккаунт работает с обоими адресами. В браузере на новом сайте потребуется войти отдельно.
-- В режиме **Авто** приложение проверяет доступность серверов. Можно зафиксировать один домен до входа и в настройках.
-- В каталоге на Windows и на сайте можно повторно загрузить пропавшую картинку. Остальные части карточки остаются видны. Статусы тоже показывают описание.
-- Если в наборе отсутствует аватар, баннер или описание, соответствующее поле вашего профиля сохраняется. Картинка автора для предпросмотра в профиль не переносится.
+На Windows и Linux можно [подключить Spotify с телефона](docs/guide_RU.md#spotify-с-телефона). Вставьте в Nowcast публичный Client ID личного приложения Spotify. В браузере на ПК войдите в тот же аккаунт, что и на телефоне. Оставьте Nowcast и настольный Discord открытыми.
+
+Для музыки с компьютера подключать аккаунт Spotify не нужно.
+
+Если основной адрес недоступен, откройте [сайт .online](https://app.discord-nowcast.online/install) и выберите **Только .online** в приложении. Ваш аккаунт работает с обоими адресами.
 
 ## Что увидят в профиле
 
@@ -38,8 +39,8 @@ Nowcast показывает в Discord трек из плеера, видео �
 
 | Платформа | Источник данных | Настройки |
 | --- | --- | --- |
-| Windows 10 (1809+) / 11 · .NET Framework 4.8 | Плеер или браузер с поддержкой системных медиасессий Windows | Предпросмотр и настройки в приложении |
-| Linux · x86-64 / ARM64 | Графический сеанс с D-Bus и плеер с поддержкой MPRIS | Для окна нужен Python 3 с Tk |
+| Windows 10 (1809+) / 11 · .NET Framework 4.8 | Медиасессии Windows для музыки с ПК или Spotify с телефона | Предпросмотр и настройки в приложении |
+| Linux · x86-64 / ARM64 | Графический сеанс с D-Bus. Для музыки с ПК нужен MPRIS, для Spotify с телефона — браузер | Для окна нужен Python 3 с Tk |
 
 Запустите настольный Discord в том же сеансе пользователя. В Discord откройте **Настройки пользователя → Конфиденциальность активности** и разрешите показывать активность. Веб-версия Discord не принимает локальные обновления Rich Presence.
 
@@ -49,37 +50,38 @@ Nowcast показывает в Discord трек из плеера, видео �
 2. Откройте настольный Discord. В Nowcast нажмите «Войти» и завершите вход в браузере. Включите музыку, проверьте трек в предпросмотре и нажмите «Включить показ».
 3. Перед ручным обновлением полностью закройте Nowcast через меню в трее. Проверьте версию и [контрольные суммы SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt) из того же выпуска.
 
-Для установки Nowcast 2.2.6 выберите готовые файлы в **Assets**. В автоматических архивах **Source code** лежит открытый проект версии 1.7.2. Исходники клиента 2.2.6 в эти архивы не входят.
+Для установки Nowcast 2.2.7 выберите готовые файлы в **Assets**. В автоматических архивах **Source code** лежит открытый проект версии 1.7.2. Исходники клиента 2.2.7 в эти архивы не входят.
 
 ## Linux
 
 **[Установка на Arch Linux](#arch-linux)** · [Консольные команды](#консольные-команды)
 
-Выполните `uname -m`, чтобы узнать архитектуру процессора. Для DEB, RPM и отдельных файлов сверьте [SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt). Для PKGBUILD проверка приведена ниже.
+Выполните `uname -m`, чтобы узнать архитектуру процессора. Для DEB, RPM и отдельных файлов сверьте [SHA-256](https://github.com/playsin333/discord-nowcast/releases/latest/download/SHA256SUMS.txt). Команды для проверки PKGBUILD приведены ниже.
 
 | Система | x86-64 | ARM64 |
 |---|---|---|
-| Arch Linux / Arch Linux ARM | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD) | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD) |
+| Arch Linux / Arch Linux ARM | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.7/PKGBUILD) | [PKGBUILD](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.7/PKGBUILD) |
 | Debian / Ubuntu | [DEB · amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_amd64.deb) | [DEB · arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast_arm64.deb) |
 | Fedora / RPM | [RPM · x86_64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.x86_64.rpm) | [RPM · aarch64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast.aarch64.rpm) |
 | Отдельный файл | [amd64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-amd64) | [arm64](https://github.com/playsin333/discord-nowcast/releases/latest/download/discord-nowcast-linux-arm64) |
 
 Откройте DEB или RPM в менеджере пакетов. Для отдельного файла разрешите запуск в его свойствах. В GNOME для значка в трее может понадобиться расширение AppIndicator.
 
-В Nowcast 2.2 для Linux предусмотрены графическое окно, каталог, три локальных профиля и три статуса. Для окна нужен Python 3 с Tk. Музыка определяется через MPRIS, а Discord подключается через локальный RPC. В Vesktop включите arRPC.
+В Nowcast 2.2 для Linux предусмотрены графическое окно, каталог, три локальных профиля и три статуса. Для окна нужен Python 3 с Tk. Для музыки с ПК используется MPRIS, для связи с Discord — локальный RPC. В Vesktop включите arRPC.
 
 ### Arch Linux
 
-Один [PKGBUILD для Nowcast 2.2.6](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD) подходит для `x86_64` и `aarch64`. Он скачивает официальный DEB для вашей архитектуры, проверяет SHA-256 и собирает пакет `discord-nowcast-bin` для pacman. В архиве **Source code** лежит версия 1.7.2.
+Один [PKGBUILD для Nowcast 2.2.7](https://github.com/playsin333/discord-nowcast/releases/download/v2.2.7/PKGBUILD) подходит для `x86_64` и `aarch64`. Он скачивает официальный DEB для вашей архитектуры, проверяет SHA-256 и собирает пакет `discord-nowcast-bin` для pacman. В архиве **Source code** лежит версия 1.7.2.
 
 Если старая версия запущена, закройте её через меню в трее. Откройте терминал от обычного пользователя и скачайте PKGBUILD в отдельную папку.
 
 ```sh
 sudo pacman -S --needed base-devel
-mkdir -p ~/nowcast-2.2.6
-cd ~/nowcast-2.2.6
-curl -fL -o PKGBUILD https://github.com/playsin333/discord-nowcast/releases/download/v2.2.6/PKGBUILD
-echo 'c965273ca1d0d39a1a3215dff2d525fa5439988b3b018e8b2ff3d500f60b8741  PKGBUILD' | sha256sum -c -
+mkdir -p ~/nowcast-2.2.7
+cd ~/nowcast-2.2.7
+curl -fL -o PKGBUILD https://github.com/playsin333/discord-nowcast/releases/download/v2.2.7/PKGBUILD &&
+curl -fL -o SHA256SUMS.txt https://github.com/playsin333/discord-nowcast/releases/download/v2.2.7/SHA256SUMS.txt &&
+grep -E '^[0-9a-f]{64}  PKGBUILD$' SHA256SUMS.txt | sha256sum -c -
 ```
 
 Продолжайте, только если проверка прошла успешно. Просмотрите файл командой `less PKGBUILD` (выход по `q`). Запустите `makepkg` без `sudo` в той же папке. Ключ `-s` устанавливает недостающие зависимости (`ca-certificates`, `dbus`, `python`, `tk`, `xdg-utils`), а `-i` устанавливает собранный пакет.
@@ -90,13 +92,13 @@ discord-nowcast --version
 discord-nowcast
 ```
 
-Откройте настольный Discord. В Nowcast нажмите **Войти** и завершите вход в браузере. Включите трек в плеере с поддержкой MPRIS. Когда трек появится в окне Nowcast, нажмите **Включить показ** и ознакомьтесь с условиями.
+Откройте настольный Discord. В Nowcast нажмите **Войти** и завершите вход в браузере. Включите трек в плеере с поддержкой MPRIS или [подключите Spotify с телефона](docs/guide_RU.md#spotify-с-телефона). Когда трек появится в окне Nowcast, нажмите **Включить показ** и ознакомьтесь с условиями.
 
 После установки русскую справку можно открыть командой `less /usr/share/doc/discord-nowcast-bin/README.ru.txt`. Если окно не открывается, проверьте Tk командой `python3 -m tkinter`. Должно появиться тестовое окно.
 
 ### Консольные команды
 
-Команды для Nowcast 2.2.6 в Linux. Если вы скачали отдельный файл, замените `discord-nowcast` на `./discord-nowcast-linux-amd64` или `./discord-nowcast-linux-arm64` в папке загрузки.
+Команды для Nowcast 2.2.7 в Linux. Если вы скачали отдельный файл, замените `discord-nowcast` на `./discord-nowcast-linux-amd64` или `./discord-nowcast-linux-arm64` в папке загрузки.
 
 | Команда | Действие |
 |---|---|

@@ -6,11 +6,11 @@
 
 ## If the main site is unreachable
 
-Get version 2.2.6 from the [alternate website](https://app.discord-nowcast.online/install) or [GitHub](https://github.com/playsin333/discord-nowcast/releases/tag/v2.2.6). Select the .online route before signing in. Run `Nowcast.exe --route=online` from your installed folder on Windows or `discord-nowcast --route=online` on Linux. Use `--route=auto` to restore automatic selection. To preselect the route at installation, run the downloaded Windows installer with `Nowcast.exe /ROUTE=online`.
+Get version 2.2.7 from the [alternate website](https://app.discord-nowcast.online/install) or [GitHub](https://github.com/playsin333/discord-nowcast/releases/tag/v2.2.7). Select the .online route before signing in. Run `Nowcast.exe --route=online` from your installed folder on Windows or `discord-nowcast --route=online` on Linux. Use `--route=auto` to restore automatic selection. To preselect the route at installation, run the downloaded Windows installer with `Nowcast.exe /ROUTE=online`.
 
 The [.online catalogue](https://app.discord-nowcast.online/catalog) uses the same profile. Sign in again when using the site for the first time in your browser. If a thumbnail stays blank, retry it on the card. Applying a set without a description preserves your bio.
 
-## Updating Nowcast 2.2.6
+## Updating Nowcast 2.2.7
 
 Nowcast checks for a new version before sharing activity at startup and every four hours afterwards. If the service is unreachable, you can continue using the app unless a newer version has already been confirmed. In that case the update screen remains available offline after restarting. Choose Exit to update later. Nowcast clears its Discord activity, including artwork, until you update.
 
@@ -27,14 +27,28 @@ Nowcast checks for a new version before sharing activity at startup and every fo
 
 On Windows, a saved name and picture may appear while Nowcast reconnects. Access still requires confirmation from the server. Resetting the local session keeps your settings and collection. You will need to sign in again. To revoke the session on the server, sign out while connected.
 
-## Sharing music and using the catalogue in 2.2.6
+## Spotify from your phone
+
+On your computer, sign in to Nowcast and open the Discord desktop app. If you already have a Client ID, start at step 2.
+
+1. In the [Spotify Dashboard](https://developer.spotify.com/dashboard), select **Create app**, choose **Web API** and enter `http://127.0.0.1:8765/callback` as the **Redirect URI**. Save the app and copy its public **Client ID**.
+2. In Nowcast on Windows, open **Activity → Spotify from your phone** (Активность → Spotify с телефона). On Linux, select **Music → Connect Spotify** (Музыка → Подключить Spotify). Paste the Client ID and select **Connect Spotify**.
+3. In a browser on the same computer, sign in with the Spotify account you use on your phone. Play a song on your phone, check the Nowcast preview and enable activity sharing.
+
+The owner of a [Personal Spotify app](https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers) needs Premium and can add up to five other people in [User Management](https://developer.spotify.com/personal/documentation/web-api/concepts/user-management). If the owner added you, ask them for the Client ID. Nowcast doesn’t need your password or the Client Secret.
+
+Nowcast follows the active device on one connected account. The progress bar appears only when Spotify reports both position and duration. Seeking can take a moment to show up.
+
+To resume local Spotify detection, open **Spotify on your phone** (Spotify с телефона) and select **Disable source**. **Disconnect and forget Spotify** removes the connection from your computer. You can also revoke access in your [Spotify account settings](https://www.spotify.com/account/apps/).
+
+## Sharing music and using the catalogue in 2.2.7
 
 1. Start Discord desktop and Nowcast in the same user session. Sign in to Nowcast in your browser. Guests can preview music locally and use basic settings.
-2. Play a track. On Windows, check that system media controls show the title. Linux needs a player that supports MPRIS on the same D-Bus session. A manually selected status can take priority over music.
+2. For local playback, start a track on your computer. On Windows, check that system media controls show the title. Linux needs a player that supports MPRIS on the same D-Bus session. A manually selected status can take priority over music.
 3. Check the preview, read the moderation notice and enable sharing. When skipping songs on the same connection, Nowcast can retain the previous approved track for up to seven seconds. Signing out or disabling sharing ends that wait.
 4. If the Nowcast server takes too long to respond, the check retries automatically. A Discord connection warning refers to your desktop client. Once reconnected, Nowcast sends the current activity again.
 
-Sign in to the [catalogue](https://discord-nowcast.ru/catalog). On the site or in Nowcast for Windows, create a set, choose a profile, a status or both and select Publish. A saved status can also be added from its catalogue action. Your work appears immediately in the catalogue and in your publications. Each account has five slots. Retrying an identical submission returns its existing entry. Use the report action on a card to flag a violation.
+Sign in to the [catalogue](https://app.discord-nowcast.online/catalog). On the site or in Nowcast for Windows, create a set, choose a profile, a status or both and select Publish. A saved status can also be added from its catalogue action. Your work appears immediately in the catalogue and in your publications. Each account has five slots. Retrying an identical submission returns its existing entry. Use the report action on a card to flag a violation.
 
 The catalogue uses thumbnails to load cards faster. If a set has no avatar of its own, its card can show the author’s public photo. This photo is not included in the download. Editing the text of your public profile status keeps its artwork unless you remove or replace it.
 
@@ -49,7 +63,7 @@ Turn off **Track button in Discord** to hide the search or listen button across 
 
 Nowcast saves the change immediately and updates the current song on the next Discord send. Turn it back on to restore the button. Title and artwork links, playback time and custom status buttons stay the same. The button is on by default and existing preferences are kept.
 
-> The reference below covers the public 1.7.2 source. The 2.2.6 downloads have different menus and settings. The legacy `checkUpdates` option does not apply to them.
+> The reference below covers the public 1.7.2 source. The 2.2.7 downloads have different menus and settings. The legacy `checkUpdates` option does not apply to them.
 
 ## Troubleshooting
 
