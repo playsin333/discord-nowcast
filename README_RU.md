@@ -12,7 +12,7 @@
 [![downloads](https://img.shields.io/github/downloads/playsin333/discord-nowcast/total?color=3d3c38)](https://github.com/playsin333/discord-nowcast/releases)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20%28beta%29-3d3c38)
 [![discord](https://img.shields.io/badge/discord-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80-5865f2)](https://discord.gg/udz3TTZgPD)
-[![license](https://img.shields.io/badge/license-MIT-3d3c38)](LICENSE)
+[![license](https://img.shields.io/badge/license-Nowcast-3d3c38)](LICENSE)
 
 </div>
 
@@ -78,7 +78,7 @@ go vet ./...
 LANG=C.UTF-8 dbus-run-session -- go test -race -count=1 ./...
 ```
 
-[Windows (C#)](src/) · [Linux (Go)](linux/) · [Сервер изображений и его настройка](server/vps/README_RU.md) · [Проверки CI](.github/workflows/check.yml) · [Лицензия MIT](LICENSE)
+[Windows (C#)](src/) · [Linux (Go)](linux/) · [Сервер изображений и его настройка](server/vps/README_RU.md) · [Проверки CI](.github/workflows/check.yml) · [Лицензия](LICENSE)
 
 ## Помощь и обратная связь
 
