@@ -12,7 +12,7 @@
 [![downloads](https://img.shields.io/github/downloads/playsin333/discord-nowcast/total?color=3d3c38)](https://github.com/playsin333/discord-nowcast/releases)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20(beta)-3d3c38)
 [![discord](https://img.shields.io/badge/discord-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80-5865f2)](https://discord.gg/udz3TTZgPD)
-[![license](https://img.shields.io/badge/license-MIT-3d3c38)](LICENSE)
+[![license](https://img.shields.io/badge/license-Nowcast-3d3c38)](LICENSE)
 
 **Русский** · [English](README.en.md)
 
@@ -191,7 +191,7 @@ dbus-run-session -- go test ./...
 
 Изменения — в [CHANGELOG.md](CHANGELOG.md).
 
-Лицензия: [MIT](LICENSE).
+Лицензия: [Nowcast](LICENSE).
 
 ## Свой статус и приватность
 
