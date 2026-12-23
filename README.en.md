@@ -12,7 +12,7 @@ Yandex Music, Spotify, SoundCloud, VK, Telegram, YouTube in a browser, AIMP, loc
 [![downloads](https://img.shields.io/github/downloads/playsin333/discord-nowcast/total?color=3d3c38)](https://github.com/playsin333/discord-nowcast/releases)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20(beta)-3d3c38)
 [![discord](https://img.shields.io/badge/discord-server-5865f2)](https://discord.gg/udz3TTZgPD)
-[![license](https://img.shields.io/badge/license-MIT-3d3c38)](LICENSE)
+[![license](https://img.shields.io/badge/license-Nowcast-3d3c38)](LICENSE)
 
 [Русский](README.md) · **English**
 
@@ -192,7 +192,7 @@ On GitHub the program is built and checked by itself after every change.
 
 Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
-License: [MIT](LICENSE).
+License: [Nowcast](LICENSE).
 
 ## Custom status and privacy
 
