@@ -146,3 +146,7 @@ LANG=C.UTF-8 dbus-run-session -- go test -race -count=1 ./...
 ## Help and feedback
 
 For setup questions, use [GitHub Discussions](https://github.com/playsin333/discord-nowcast/discussions) or the Russian-speaking [Discord](https://discord.gg/udz3TTZgPD). If something breaks, [report a bug](https://github.com/playsin333/discord-nowcast/issues/new?template=bug.yml). For a missing or misidentified source, use the [player report](https://github.com/playsin333/discord-nowcast/issues/new?template=player.yml).
+
+## License
+
+MIT through 1.5.x. From 1.6.0 onward, using Nowcast to create other software is prohibited without written permission from playsin333. [Full terms](LICENSE)
