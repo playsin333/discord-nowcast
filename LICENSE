@@ -1,31 +1,49 @@
 Nowcast
-Copyright (c) 2026 playsin
+Copyright (c) 2026 playsin333
 
-Scope
+Условия использования Nowcast
 
-No new license is granted here for original material added by playsin
-after commit a33c89d6def27d590ba0df8f153207576a25d64c. All rights in
-those additions are reserved unless a separate license applies.
+1. Версии до 1.5.x включительно
 
-Previously released material
+Код и документацию playsin333 из всех версий Nowcast до конца ветки 1.5.x
+можно использовать для создания собственных программ, включая коммерческие,
+на условиях MIT, приведённых ниже. Сохраняйте уведомление об авторских
+правах и текст разрешения во всех копиях и существенных частях материалов.
 
-The source and documentation published under the terms below through
-that commit remain available on those terms. This notice does not
-withdraw permissions already granted for any version. The original
-notice is included here for anyone copying or redistributing those files.
+2. Версии начиная с 1.6.0, включая предварительные сборки этих версий
 
-Separate distributions
+Разрешается скачивать, устанавливать, запускать и обновлять официальные
+сборки Nowcast по назначению, а также делать личные резервные копии.
 
-For software supplied as downloadable packages, see the notices included
-with the particular package. Third-party components retain the terms
-provided by their respective copyright holders.
+Без предварительного письменного разрешения playsin333 ЗАПРЕЩЕНО использовать
+Nowcast или его части для создания, доработки или распространения других
+программ, включая форки, модификации и производные работы. Запрет действует
+и для бесплатных, личных и некоммерческих проектов. В частности, запрещено
+копировать, изменять, переносить в другие проекты, публиковать, распространять,
+продавать или сублицензировать исходный и скомпилированный код, графику и
+документацию playsin333, кроме действий, прямо разрешённых этими условиями.
+Все остальные права сохранены за правообладателем.
 
-Original notice for the previously published material
------------------------------------------------------
+English translation
+
+Through version 1.5.x inclusive, playsin333's Nowcast code and documentation
+are licensed under the MIT terms below, including for commercial derivatives.
+
+From 1.6.0 onward, including prereleases of those versions, you may download,
+install, run and update official builds as intended and make personal backups.
+Without prior written permission from playsin333, you MUST NOT use Nowcast or
+any part of it to create, improve or distribute other software, including
+forks, modifications and derivative works, even for private, free or
+noncommercial purposes. Except as expressly permitted here, you must not
+copy, modify, incorporate into other projects, publish, distribute, sell or
+sublicense playsin333's source code, binaries, artwork or documentation.
+All other rights are reserved.
+
+MIT terms for the materials identified above only
 
 MIT License
 
-Copyright (c) 2026 playsin
+Copyright (c) 2026 playsin333
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
